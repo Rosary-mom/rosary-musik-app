@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#6b1028">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" href="../icon-192.png">
+<title>Wabenfeld · Rosary Musik</title>
+<link rel="stylesheet" href="../assets/theme.css">
+<link rel="stylesheet" href="wabe.css">
+<script src="../assets/unison-sound.js"></script>
+<script src="../assets/d6-hex.js"></script>
+<script src="../assets/wav-export.js"></script>
+</head>
+<body>
+<div class="rm-top">
+  <img src="../assets/rosary-logo.png" alt="Rosary · Care 4 Life, Protect &amp; Heal">
+  <span class="rm-title">Rosary Musik</span>
+  <a href="../">← Start</a>
+</div>
+<main id="wabe">
+  <h1>Wabenfeld</h1>
+  <p class="lead">D ruht in der Mitte als Stillpoint. Darum liegt unser Hexachord D–E–Fis–G–A–H, oben die Oktave D5. Stimmung a¹ = 434 Hz über die Unison-Engine. Tippe eine Wabe, um den Ton zu spielen.</p>
+  <div class="field" id="wabe-field" aria-label="Spielbares Wabenfeld um D"></div>
+  <div class="row">
+    <button type="button" id="wabe-motif">Leitmotiv D4–A4–Fis4–D5</button>
+    <button type="button" id="wabe-ring">Ring nacheinander</button>
+    <button type="button" id="wabe-wav">WAV exportieren (Ring + Motiv)</button>
+  </div>
+  <p class="status" id="wabe-status" aria-live="polite"></p>
+  <p class="metrics" id="wabe-metrics"></p>
+  <p class="quelle">Idee angeregt durch Áureo Puerta Carreño, <a href="https://thesecretpatternofmusic.com" rel="noopener noreferrer">thesecretpatternofmusic.com</a>, Preprint DOI <a href="https://doi.org/10.5281/zenodo.24096984" rel="noopener noreferrer">10.5281/zenodo.24096984</a>, Lizenz CC BY-NC 4.0. Darstellung und Klang sind eigenes Rosary-Design (Sand, Bordeaux, Gold), kein Nachbau seines Sterns oder Videos.</p>
+</main>
+<script src="wabe.js"></script>
+<script>if("serviceWorker" in navigator&&location.protocol!=="file:")navigator.serviceWorker.register("../service-worker.js",{scope:"../"});</script>
+</body>
+</html>

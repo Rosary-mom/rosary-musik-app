@@ -102,7 +102,12 @@
         this.ac = new (window.AudioContext || window.webkitAudioContext)();
       }
       if (this.ac.state === 'suspended') {
-        this.ac.resume();
+        // OfflineAudioContext darf vor startRendering nicht resumed werden.
+        // Stimmungs-Mathematik bleibt unberührt.
+        var isOffline = (typeof OfflineAudioContext !== 'undefined' && this.ac instanceof OfflineAudioContext);
+        if (!isOffline) {
+          this.ac.resume();
+        }
       }
       this.ensureBus();
       return this.ac;

@@ -1,0 +1,27 @@
+/* D6-Generator und Quinten/Quarten · Magnifica Humanitas, eigene Form */
+#d6-generator, #quinten-quarten{max-width:880px;margin:0 auto;padding:20px 18px 36px}
+#d6-generator h2, #quinten-quarten h2{margin:.2em 0}
+#d6-generator .lead, #quinten-quarten .lead{max-width:42rem;line-height:1.5}
+#d6-ops{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px;margin:16px 0}
+#d6-ops button.op{display:flex;flex-direction:column;align-items:flex-start;text-align:left;padding:12px 14px;min-height:76px}
+#d6-ops button.op .lab{font-family:var(--f-head);font-size:20px;color:var(--gold2)}
+#d6-ops button.op .notes{font-size:14px;font-weight:600;margin-top:4px}
+#d6-ops button.op.on, #d6-ops button.op[aria-pressed="true"]{background:var(--gold)!important;color:var(--ink)!important}
+#d6-ops button.op.on .lab{color:var(--bord)}
+#d6-row, #qq-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0}
+#d6-status, #qq-status{min-height:1.3em;font-weight:700;color:var(--bord)}
+#d6-metrics, #qq-metrics{font-size:13px;color:var(--ink2);white-space:pre-wrap}
+#qq-axis{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:stretch;margin:18px 0}
+#qq-major, #qq-minor{display:flex;flex-direction:column;gap:8px}
+#qq-pivot{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:8px;min-width:90px}
+#qq-pivot .d{font-family:var(--f-head);font-size:42px;color:var(--bord);line-height:1}
+#qq-pivot .cap{font-size:13px;color:var(--ink2);text-align:center}
+#qq-axis button.chord{width:100%;text-align:left;padding:10px 12px}
+#qq-axis button.chord.on{background:var(--gold)!important;color:var(--ink)!important}
+#qq-major h3{color:var(--bord)}
+#qq-minor h3{color:var(--bord)}
+#mt-jump{max-width:880px;margin:8px auto 0;padding:0 18px;display:flex;flex-wrap:wrap;gap:10px 18px;font-size:15px}
+#mt-jump a{color:var(--bord)!important;font-weight:700}
+@media (max-width:640px){
+  #qq-axis{grid-template-columns:1fr}
+}

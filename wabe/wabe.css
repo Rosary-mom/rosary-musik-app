@@ -1,0 +1,21 @@
+/* Wabenfeld · Magnifica Humanitas: Sand, Bordeaux, Gold. Eigene Form, kein Stern. */
+#wabe{max-width:880px;margin:0 auto;padding:16px 18px 48px}
+#wabe h1{margin:.2em 0 .15em}
+#wabe .lead,#wabe .quelle{max-width:40rem;line-height:1.5}
+#wabe .quelle{font-size:14px;color:var(--ink2);border-left:3px solid var(--gold);padding:.4em .8em;background:#f6ead0;margin:1.2em 0}
+#wabe .field{position:relative;width:min(100%,520px);margin:12px auto;aspect-ratio:1/1}
+#wabe svg.honey{width:100%;height:100%;display:block}
+#wabe .cell{cursor:pointer;transition:filter .15s,stroke-width .15s}
+#wabe .cell .hex{fill:#fbf6ea;stroke:var(--gold);stroke-width:2.2}
+#wabe .cell.still .hex{fill:var(--bord);stroke:var(--gold2);stroke-width:3}
+#wabe .cell text{font-variant-numeric:lining-nums;font-family:var(--f-head);font-weight:800;fill:var(--bord);font-size:22px;pointer-events:none;text-anchor:middle;dominant-baseline:middle}
+#wabe .cell.still text{fill:var(--sand)}
+#wabe .cell .sub{font-variant-numeric:lining-nums;font-family:var(--f-text);font-size:11px;font-weight:600;fill:var(--ink2)}
+#wabe .cell.still .sub{fill:var(--gold2)}
+#wabe .cell:hover .hex,#wabe .cell:focus .hex{filter:brightness(1.05);stroke-width:3.2}
+#wabe .cell.on .hex{fill:var(--gold2);stroke:var(--bord)}
+#wabe .cell.on text{fill:var(--bord)}
+#wabe .cell.still.on .hex{fill:var(--gold);stroke:var(--sand)}
+#wabe .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0}
+#wabe .status{min-height:1.4em;font-weight:700;color:var(--bord)}
+#wabe .metrics{font-size:13px;color:var(--ink2);white-space:pre-wrap}
