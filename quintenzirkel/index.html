@@ -114,6 +114,8 @@ body.clean #spk{display:block}
   <label><input type="checkbox" id="loop" checked> Wiederholen</label>
   <label title="Wie im Konzert: Hauptstimme zuerst, Kontrabass, Fagott und Engeln-Chor setzen nacheinander ein (Bach: Takt 2, 3, 4; Engel-Blues: Quintsprung, Septakkord, Öffnen), jeweils weich eingeblendet. Beim Wiederholen wird nicht erneut gestaffelt."><input type="checkbox" id="staffel" checked> gestaffelter Einsatz</label>
   <label title="Für schwache Rechner: weniger Chorstimmen, kein Hall"><input type="checkbox" id="spar"> Sparmodus</label>
+  <label title="Stabil: Vorlauf etwa 2 s, ruhiger Ablauf (Standard). Reaktionsschnell: kurzer Vorlauf, Hover-Harfe und Instrumentwechsel antworten sofort. Lässt sich mit dem Sparmodus kombinieren.">Latenz
+    <select id="latenz" aria-label="Latenz"><option value="stabil">Stabil</option><option value="schnell">Reaktionsschnell</option></select></label>
   <span id="loadInfo" class="note" title="Vergleich Audio-Uhr mit Echtzeit; Warnung, wenn der Audio-Kontext hinterherhinkt">Audio-Last: –</span>
   <span class="note">a¹ = 434 Hz · Ton nur gemessen, nicht angehört</span>
 </div>
@@ -563,8 +565,9 @@ CUESEG.forEach(function(s){s.p=s.pcs.split(" ").map(pcOfName);});
 var CUEGROUPS=[["alle","M2-15 → M2-19 (alle)"],["M2-15","M2-15 „Non nobis“"],["M2-16","M2-16 Tor, D-Dur"],["M2-17a","M2-17a Jagd-Ostinato"],["M2-17b/18","M2-17b + M2-18 Montage"],["M2-19","M2-19 (Vorlauf + Cue)"]];
 
 /* ---------- Zustand ---------- */
-var S={mode:"bach",audio:false,rot:0,pent:true,hex:true,ring:true,oq:true,oqVar:"wort",bFag:false,bBass:false,bChor:false,bTuba:false,bPos:false,eRoot:2,eInst:"geige",eSept:"nat",eAbl:"spann",eFag:true,eBass:true,eChor:true,eTuba:true,ePos:true,loop:true,staffel:true,spar:false,inst:"wallpaper",
+var S={mode:"bach",audio:false,rot:0,pent:true,hex:true,ring:true,oq:true,oqVar:"wort",bFag:false,bBass:false,bChor:false,bTuba:false,bPos:false,eRoot:2,eInst:"geige",eSept:"nat",eAbl:"spann",eFag:true,eBass:true,eChor:true,eTuba:true,ePos:true,loop:true,staffel:true,spar:false,lat:"stabil",inst:"wallpaper",
   layer:"uwe",node:"",cue:"alle"};
+try{var _lat=localStorage.getItem("rosary-qz-latenz");if(_lat==="schnell"||_lat==="stabil")S.lat=_lat;}catch(e){}
 var E=null,live=null,bus=null,seq=null,evi=0,seqEnd=0,seqTimer=null;
 var glow=new Array(12).fill(0), partLevel=0, partMidi=null, partT=0;
 var chordLayers=[], trail=[], bassFx=[], hover=null, lastHoverK=-1, lastPluck=-9, memNotes=[];
@@ -681,21 +684,39 @@ function applyStagger(t0,plan){
     if(!plan){g.setValueAtTime(1,t0);return;}
     g.setValueAtTime(0,t0);g.setValueAtTime(0,t0+plan[k]);g.linearRampToValueAtTime(1,t0+plan[k]+plan.fade);});
 }
+/* Latenz: Stabil = bisher (playback, 2 s Vorlauf). Reaktionsschnell = interactive, kurzer Vorlauf.
+   Stimmung (a¹ = 434 Hz, hz) bleibt unberührt. Sparmodus ist unabhängig und kombinierbar. */
+function latSpec(){return S.lat==="schnell"?{hint:"interactive",look:0.18,iv:40}:{hint:"playback",look:2.0,iv:120};}
+var LEADK={uwe:1,grok_bots:1,hermes:1,scouts:1,mediteam:1,philosophen_hain:1,rechner:1};
+function schedInst(a){                         // nur Reaktionsschnell: noch nicht angelegte Hauptstimmen folgen dem Klang-Schalter sofort
+  if(S.lat==="schnell"&&!a.grp&&LEADK[a.inst]&&S.mode!=="motive"&&S.mode!=="engel"){
+    var cur=S.inst==="wallpaper"?"philosophen_hain":S.inst;
+    if(LEADK[cur])return cur;
+  }
+  return a.inst;
+}
 function scheduleAudio(){                     // rollierendes Planen: nur Noten der nächsten LOOKAHEAD Sekunden werden als Graph angelegt
   if(!E)return;
-  var nowT=E.ctx.currentTime,hz_=nowT+LOOKAHEAD;
+  var nowT=E.ctx.currentTime,ahead=nowT+LOOKAHEAD;
   liveSeqs.forEach(function(L){
     var au=L.sq.audio;
-    while(L.ai<au.length&&L.t0+au[L.ai].t<=hz_){
+    while(L.ai<au.length&&L.t0+au[L.ai].t<=ahead){
       var a=au[L.ai++],when=L.t0+a.t;
       if(when<nowT-0.02)continue;               // schon vorbei
       var gk=grpKey(a.grp);
       if(L.plan&&gk!=="main"&&a.t+a.dur+0.3<L.plan[gk])continue;   // gestaffelter Einsatz: vor dem Einsatz der Stimme nichts anlegen
-      voice(E,a.inst,a.midi,when,a.dur,a.vel,L.lv[grpKey(a.grp)],a.cents,a.glide,a.grp,a.opt);
+      voice(E,schedInst(a),a.midi,when,a.dur,a.vel,L.lv[grpKey(a.grp)],a.cents,a.glide,a.grp,a.opt);
     }});
   manageVoices(E,nowT);
 }
-var liveSeqs=[],LOOKAHEAD=2.0,schedTimer=null;
+var liveSeqs=[],LOOKAHEAD=latSpec().look,schedTimer=null,schedIv=0;
+function armSched(){
+  if(!E)return;
+  var iv=latSpec().iv;
+  if(schedTimer&&schedIv===iv)return;
+  if(schedTimer)clearInterval(schedTimer);
+  schedIv=iv;schedTimer=setInterval(scheduleAudio,iv);
+}
 function stopSeq(){
   if(seqTimer){clearTimeout(seqTimer);seqTimer=null;}
   if(bus&&E){var t=E.ctx.currentTime;
@@ -721,7 +742,7 @@ function startSeq(build,isLoop){
   sq.ev.sort(function(a,b){return a.t-b.t;});
   seq={t0:t0,ev:sq.ev,total:sq.total};evi=0;
   scheduleAudio();
-  if(!schedTimer)schedTimer=setInterval(scheduleAudio,120);
+  armSched();
   $("btnPlay").textContent="■ Stopp";$("btnPlay").classList.add("on");
 }
 function pumpSeq(){
@@ -923,13 +944,72 @@ function prewarm(E){
   E.warmDest=mute;try{wallpaperPluck(E,60,ctx.currentTime+0.01,0.5);}catch(e){}E.warmDest=null;
   satCurve(E);fagWave(E);brassWave(E,"pos");brassWave(E,"tuba");brassCurve(E);
 }
-function ensureAudio(){
-  if(E)return true;
-  var AC=window.AudioContext||window.webkitAudioContext;if(!AC)return false;
-  var ctx;try{ctx=new AC({latencyHint:"playback"});}catch(e){ctx=new AC();}
-  E=makeEngine(ctx,$("vol").value/100);live=E;S.audio=true;prewarm(E);
+function openEngine(){
+  var AC=window.AudioContext||window.webkitAudioContext;if(!AC)return null;
+  var spec=latSpec();LOOKAHEAD=spec.look;
+  var ctx;try{ctx=new AC({latencyHint:spec.hint});}catch(e){ctx=new AC();}
+  var eng=makeEngine(ctx,$("vol").value/100);eng.latHint=spec.hint;
+  if(S.spar)eng.revOut.gain.setValueAtTime(0,ctx.currentTime);   // Sparmodus gilt auch auf einem frischen Kontext
+  prewarm(eng);
   loadMon.w0=performance.now()/1000;loadMon.a0=ctx.currentTime;
   if(ctx.state==="suspended")ctx.resume();
+  if(muted){var mg=eng.master.gain;mg.cancelScheduledValues(ctx.currentTime);mg.setValueAtTime(0,ctx.currentTime);}
+  return eng;
+}
+function fadeOutEngine(oldE){                     // 40 ms Ausblendung, dann Kontext schließen – keine hängenden Stimmen
+  if(!oldE)return;
+  var t=oldE.ctx.currentTime,fade=0.04;
+  try{var g=oldE.master.gain;holdGain(g,t);g.linearRampToValueAtTime(0,t+fade);}catch(e){}
+  oldE.voices.forEach(function(v){killVoice(v,t,fade);});
+  wpVoices=[];
+  var ctx=oldE.ctx,voices=oldE.voices;
+  setTimeout(function(){voices.forEach(releaseVoice);try{ctx.close();}catch(e){}},120);
+}
+function applyStaggerLive(t0,plan){
+  var nowT=E.ctx.currentTime;
+  ["bass","fag","chor","tuba","pos"].forEach(function(k){
+    var g=E.grp[k].gain;holdGain(g,nowT);
+    if(!plan){g.setValueAtTime(1,nowT);return;}
+    var a=t0+plan[k],b=a+plan.fade;
+    if(nowT>=b-0.001){g.setValueAtTime(1,nowT);return;}
+    if(a<=nowT){g.setValueAtTime(Math.max(0,Math.min(1,(nowT-a)/plan.fade)),nowT);g.linearRampToValueAtTime(1,Math.max(b,nowT+MINR));}
+    else{g.setValueAtTime(0,nowT);g.setValueAtTime(0,a);g.linearRampToValueAtTime(1,b);}
+  });
+}
+function primeSeq(snap){                          // laufendes Stück auf dem neuen Kontext fortsetzen, ohne Zeiten in der Vergangenheit
+  var nowT=E.ctx.currentTime,musical=Math.max(0,snap.musical),t0=nowT+0.03-musical,sq=snap.sq;
+  bus=E.ctx.createGain();bus.gain.value=1;
+  applyStaggerLive(t0,snap.plan);
+  var lv={};["main","bass","fag","chor","tuba","pos"].forEach(function(k){var g=E.ctx.createGain();g.gain.value=SEQ_BUS*(sq.comp||1);g.connect(E.grp[k]);lv[k]=g;});
+  var au=sq.audio,ai=0;
+  while(ai<au.length){
+    var a=au[ai],when=t0+a.t,dur=a.dur;
+    if(when+dur<nowT-0.02){ai++;continue;}
+    if(when>nowT+LOOKAHEAD)break;
+    if(when<nowT+0.015){dur=when+dur-(nowT+0.015);when=nowT+0.015;if(dur<0.03){ai++;continue;}}
+    var gk=grpKey(a.grp);
+    if(snap.plan&&gk!=="main"&&a.t+a.dur+0.3<snap.plan[gk]){ai++;continue;}
+    voice(E,schedInst(a),a.midi,when,dur,a.vel,lv[gk],a.cents,a.glide,a.grp,a.opt);
+    ai++;
+  }
+  liveSeqs=[{sq:sq,t0:t0,ai:ai,bus:bus,lv:lv,plan:snap.plan}];
+  seq.t0=t0;
+}
+function swapEngine(){                            // latencyHint gilt nur für einen neuen AudioContext
+  var old=E,snap=null;
+  if(seq&&old){var L=curLive();if(L)snap={sq:L.sq,musical:old.ctx.currentTime-seq.t0,plan:L.plan,total:seq.total};}
+  fadeOutEngine(old);
+  liveSeqs=[];bus=null;E=null;live=null;
+  E=openEngine();if(!E){seq=null;return;}
+  live=E;
+  if(snap&&snap.musical<snap.total)primeSeq(snap);
+  else if(seq){seq=null;evi=0;$("btnPlay").textContent="▶ Abspielen";$("btnPlay").classList.remove("on");}
+  armSched();scheduleAudio();
+}
+function ensureAudio(){
+  if(E)return true;
+  E=openEngine();if(!E)return false;
+  live=E;S.audio=true;
   $("btnKlang").setAttribute("aria-pressed","true");$("btnKlang").textContent="🔊 Klang an";$("spk").textContent="🔊";
   $("hint").style.display="none";return true;
 }
@@ -1032,6 +1112,10 @@ $("rot").addEventListener("change",function(){S.rot=this.checked?2:0;});
 $("loop").addEventListener("change",function(){S.loop=this.checked;});
 $("staffel").addEventListener("change",function(){S.staffel=this.checked;});
 $("spar").addEventListener("change",function(){S.spar=this.checked;if(E){E.revOut.gain.setTargetAtTime(S.spar?0:0.5,E.ctx.currentTime,0.05);}});
+(function(){var sel=$("latenz");if(!sel)return;sel.value=S.lat==="schnell"?"schnell":"stabil";LOOKAHEAD=latSpec().look;
+  sel.addEventListener("change",function(){var v=this.value==="schnell"?"schnell":"stabil";if(v===S.lat)return;S.lat=v;
+    try{localStorage.setItem("rosary-qz-latenz",v);}catch(e){}
+    LOOKAHEAD=latSpec().look;if(E)swapEngine();});})();
 $("oq").addEventListener("change",function(){S.oq=this.checked;if(seq&&S.mode==="bach"){startSeq(buildBach);}});
 $("oqVar").addEventListener("change",function(){S.oqVar=this.value;if(seq&&S.mode==="bach"){startSeq(buildBach);}});
 document.querySelectorAll("input[data-st]").forEach(function(c){c.addEventListener("change",function(){S[c.dataset.st]=c.checked;
@@ -1285,7 +1369,7 @@ if(/modus=wallpaper/.test(qs)){document.body.classList.add("clean");}
 resize();
 setMode(/modus=wallpaper/.test(qs)?"liss":(qs.match(/modus=(bach|cues|frei|liss|motive|engel)/)||[0,"bach"])[1]);
 requestAnimationFrame(render);
-window.__dbg={get E(){return E;},set E(v){E=v;},get bus(){return bus;},set bus(v){bus=v;},get seq(){return seq;},set seq(v){seq=v;},get liveSeqs(){return liveSeqs;},set liveSeqs(v){liveSeqs=v;},makeEngine:makeEngine,prewarm:prewarm,startSeq:startSeq,stopSeq:stopSeq,buildBach:buildBach,buildCues:buildCues,buildMotifSel:buildMotifSel,buildEngel:buildEngel,wallpaperPluck:wallpaperPluck,voice:voice,hz:hz,scheduleAudio:scheduleAudio,killTimer:function(){if(schedTimer){clearInterval(schedTimer);schedTimer=null;}},S:S,ORDER:ORDER};
+window.__dbg={get E(){return E;},set E(v){E=v;},get bus(){return bus;},set bus(v){bus=v;},get seq(){return seq;},set seq(v){seq=v;},get liveSeqs(){return liveSeqs;},set liveSeqs(v){liveSeqs=v;},get LOOKAHEAD(){return LOOKAHEAD;},latSpec:latSpec,makeEngine:makeEngine,prewarm:prewarm,startSeq:startSeq,stopSeq:stopSeq,buildBach:buildBach,buildCues:buildCues,buildMotifSel:buildMotifSel,buildEngel:buildEngel,wallpaperPluck:wallpaperPluck,voice:voice,hz:hz,scheduleAudio:scheduleAudio,killTimer:function(){if(schedTimer){clearInterval(schedTimer);schedTimer=null;}},S:S,ORDER:ORDER};
 })();
 </script>
 <script>if("serviceWorker" in navigator&&location.protocol!=="file:")navigator.serviceWorker.register("../service-worker.js",{scope:"../"});</script>
