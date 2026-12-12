@@ -8,6 +8,9 @@ $("st-lat").oninput=function(){$("st-latv").textContent=this.value;};
 $("st-load").onclick=function(){var v=$("st-src").value,a=ctx();if(v==="none"){backing=null;backingName="ohne Begleitung";$("st-loadinfo").textContent="Ohne Begleitung";return;}
  $("st-loadinfo").textContent="lädt …";var p;
  if(v==="file"){var f=$("st-file").files[0];if(!f){$("st-loadinfo").textContent="Bitte erst eine Datei wählen";return;}backingName=f.name;p=f.arrayBuffer();}
+ else if(v.indexOf("qz:")===0){backingName=$("st-src").selectedOptions[0].textContent;
+  if(!window.QzBegleitung){ $("st-loadinfo").textContent="Lokaler Speicher fehlt";return;}
+  p=QzBegleitung.get(v.slice(3)).then(function(rec){if(!rec||!rec.wav)throw new Error("Spur nicht auf diesem Gerät");return rec.wav.slice(0);});}
  else{backingName=$("st-src").selectedOptions[0].textContent;p=fetch(v).then(function(r){if(!r.ok)throw new Error("HTTP "+r.status);return r.arrayBuffer();});}
  p.then(function(b){return a.decodeAudioData(b);}).then(function(buf){backing=buf;$("st-loadinfo").textContent="✓ "+backingName+" ("+Math.round(buf.duration)+" s)";})
   .catch(function(e){$("st-loadinfo").textContent="Fehler beim Laden: "+e.message;});};
@@ -62,5 +65,15 @@ function renderTakes(){var el=$("st-takes");el.innerHTML="";takes.slice().revers
   ["WAV gemischt",function(){dl(wav(mixed(t),t.sr),"mix-take"+t.id+".wav");}],["Offset-Info",function(){dl(new Blob([info(t)],{type:"application/json"}),"take"+t.id+"-offset.json");}],
   ["🗑",function(){if(confirm("Take "+t.id+" löschen?")){takes=takes.filter(function(x){return x!==t;});renderTakes();}}]]
   .forEach(function(b){var btn=document.createElement("button");btn.textContent=b[0];btn.onclick=b[1];r.appendChild(btn);});el.appendChild(d);});}
-window.__st={takes:takes,get backing(){return backing;}};
+var qzGen=0;
+function fillQz(){var sel=$("st-src"),hint=$("st-qz-hint"),fileOpt=sel.querySelector('option[value="file"]'),gen=++qzGen;
+ if(!window.QzBegleitung){if(hint)hint.hidden=false;return;}
+ QzBegleitung.list().then(function(rows){
+  if(gen!==qzGen)return;
+  Array.prototype.forEach.call(sel.querySelectorAll("option[data-qz]"),function(o){o.remove();});
+  rows.forEach(function(r){var o=document.createElement("option");o.value="qz:"+r.id;o.textContent=r.name;o.setAttribute("data-qz","1");sel.insertBefore(o,fileOpt);});
+  if(hint)hint.hidden=rows.length>0;
+ }).catch(function(){if(gen===qzGen&&hint)hint.hidden=false;});}
+fillQz();window.addEventListener("pageshow",fillQz);
+window.__st={takes:takes,get backing(){return backing;},fillQz:fillQz};
 })();

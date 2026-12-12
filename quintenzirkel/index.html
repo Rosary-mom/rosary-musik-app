@@ -44,6 +44,10 @@ body.clean aside,body.clean header,body.clean #controls{display:none}
 body.clean #app{grid-template-columns:1fr;grid-template-rows:1fr}
 body.clean #stagewrap{grid-column:1}
 #spk{display:none;position:fixed;right:18px;bottom:18px;width:46px;height:46px;border-radius:50%;padding:0;font-size:20px}
+#saveDl{display:none;color:var(--gold);font-size:14px;border:1px solid rgba(212,175,55,.55);border-radius:6px;padding:6px 11px;text-decoration:none}
+#saveDl.show{display:inline-block}
+#saveDl:hover{color:var(--sand)}
+#saveDl:focus-visible{outline:2px solid var(--creme);outline-offset:2px}
 body.clean #spk{display:block}
 @media (max-width:900px){#app{grid-template-columns:1fr;grid-template-rows:auto 56vh auto auto}aside{border-left:0;border-top:1px solid rgba(212,175,55,.35)}header,#controls{grid-column:1}body{overflow:auto}html,body{height:auto}#app{height:auto}}
 </style>
@@ -116,12 +120,16 @@ body.clean #spk{display:block}
   <label title="Für schwache Rechner: weniger Chorstimmen, kein Hall"><input type="checkbox" id="spar"> Sparmodus</label>
   <label title="Stabil: Vorlauf etwa 2 s, ruhiger Ablauf (Standard). Reaktionsschnell: kurzer Vorlauf, Hover-Harfe und Instrumentwechsel antworten sofort. Lässt sich mit dem Sparmodus kombinieren.">Latenz
     <select id="latenz" aria-label="Latenz"><option value="stabil">Stabil</option><option value="schnell">Reaktionsschnell</option></select></label>
+  <button type="button" id="btnSave" title="Rendert das gewählte Stück auf diesem Gerät (gleiche Synthese, gleiche Ausgangskette) und speichert eine WAV-Datei. Nichts wird hochgeladen.">Als Begleitspur speichern</button>
+  <span id="saveInfo" class="note" role="status" aria-live="polite"></span>
+  <a id="saveDl" hidden download>WAV herunterladen</a>
   <span id="loadInfo" class="note" title="Vergleich Audio-Uhr mit Echtzeit; Warnung, wenn der Audio-Kontext hinterherhinkt">Audio-Last: –</span>
   <span class="note">a¹ = 434 Hz · Ton nur gemessen, nicht angehört</span>
 </div>
 </div>
 <button id="spk" aria-label="Klang an/aus">🔈</button>
 <a id="backWall" href="../" aria-label="Zurück zur Übersicht">←</a>
+<script src="../assets/qz-begleitung.js"></script>
 <script>
 const DATA={"instruments":{"uwe":{"name":"Warme Glocke / Orgel","oszillatoren":[{"typ":"sine","ratio":1.0,"amplitude":1.0,"huellkurve_faktor":1.0},{"typ":"sine","ratio":2.0,"amplitude":0.35,"huellkurve_faktor":0.8},{"typ":"sine","ratio":3.0,"amplitude":0.12,"huellkurve_faktor":0.6},{"typ":"sine","ratio":4.0,"amplitude":0.05,"huellkurve_faktor":0.4}],"fm":null,"filter":{"typ":"lowpass","cutoff_hz":1200,"q":0.7},"huellkurve":{"attack_s":0.12,"decay_s":0.6,"sustain":0.7,"release_s":0.8,"form":"linear attack, exponential decay/release"},"gain":0.2,"vibrato":null,"hall_hinweis":{"send":0.25,"dauer_s":2.2,"hinweis":"weicher Raum, warm"}},"grok_bots":{"name":"Sanftes Rechteck-/Dreieck-Lead","oszillatoren":[{"typ":"triangle","ratio":1.0,"amplitude":0.75},{"typ":"square","ratio":1.0,"amplitude":0.25,"detune_cents":4}],"fm":null,"filter":{"typ":"lowpass","cutoff_hz":1400,"q":0.8,"huellkurve":{"start_hz":2200,"ziel_hz":1200,"zeit_s":0.3}},"huellkurve":{"attack_s":0.015,"decay_s":0.12,"sustain":0.6,"release_s":0.12,"form":"linear attack, exponential decay/release"},"gain":0.16,"vibrato":{"rate_hz":4.5,"tiefe_cents":6,"verzoegerung_s":0.2},"hall_hinweis":{"send":0.15,"dauer_s":1.2}},"hermes":{"name":"Marimba / Schlägel","oszillatoren":[{"typ":"sine","ratio":1.0,"amplitude":1.0,"huellkurve_faktor":1.0},{"typ":"sine","ratio":4.0,"amplitude":0.22,"huellkurve_faktor":0.25},{"typ":"triangle","ratio":1.0,"amplitude":0.1,"huellkurve_faktor":0.6}],"fm":null,"filter":{"typ":"lowpass","cutoff_hz":3000,"q":0.7},"huellkurve":{"attack_s":0.004,"decay_s":0.45,"sustain":0.0,"release_s":0.1,"form":"exponential decay (Perkussion)"},"gain":0.2,"vibrato":null,"hall_hinweis":{"send":0.12,"dauer_s":1.0}},"scouts":{"name":"Flöte","oszillatoren":[{"typ":"sine","ratio":1.0,"amplitude":1.0},{"typ":"sine","ratio":2.0,"amplitude":0.12},{"typ":"sine","ratio":3.0,"amplitude":0.03}],"fm":null,"rauschanteil":{"typ":"bandpass-rauschen (Anblasgeräusch)","amplitude":0.03,"dauer_s":0.06,"mitte_hz_faktor":2.0},"filter":{"typ":"lowpass","cutoff_hz":4000,"q":0.5},"huellkurve":{"attack_s":0.06,"decay_s":0.1,"sustain":0.8,"release_s":0.15,"form":"linear attack, exponential release"},"gain":0.14,"vibrato":{"rate_hz":5.0,"tiefe_cents":10,"verzoegerung_s":0.18},"hall_hinweis":{"send":0.2,"dauer_s":1.5}},"mediteam":{"name":"Sanfte Sinus-Glocken (Chimes)","oszillatoren":[{"typ":"sine","ratio":1.0,"amplitude":1.0,"huellkurve_faktor":1.0},{"typ":"sine","ratio":2.0,"amplitude":0.15,"huellkurve_faktor":0.6},{"typ":"sine","ratio":2.756,"amplitude":0.1,"huellkurve_faktor":0.3}],"fm":null,"filter":{"typ":"lowpass","cutoff_hz":5000,"q":0.5},"huellkurve":{"attack_s":0.005,"decay_s":0.7,"sustain":0.0,"release_s":0.12,"form":"exponential decay"},"gain":0.15,"vibrato":null,"hall_hinweis":{"send":0.25,"dauer_s":1.8}},"philosophen_hain":{"name":"Harfe (Zupfen)","oszillatoren":[{"typ":"triangle","ratio":1.0,"amplitude":1.0,"detune_cents":5},{"typ":"sine","ratio":1.0,"amplitude":0.35},{"typ":"sine","ratio":2.0,"amplitude":0.28,"detune_cents":-5}],"fm":null,"filter":{"typ":"lowpass","cutoff_hz":"min(8000, 8·f)","q":0.7,"huellkurve":{"ziel":"max(200, 1.5·f)","zeit_s":0.9}},"huellkurve":{"attack_s":0.008,"decay_s":0.12,"sustain":0.45,"release_s":0.6,"form":"wie App: exp. auf vol in 8 ms, exp. auf 0,45·vol in 0,12 s, exp. auf 0 bis Ende"},"gain":0.17,"vibrato":null,"hall_hinweis":{"send":0.22,"dauer_s":1.8},"quelle_konvention":"brain/musik/rosary-musik-app/assets/unison-sound.js, instr='harfe'"},"rechner":{"name":"Sanftes FM-E-Piano","oszillatoren":[{"typ":"sine","rolle":"traeger","ratio":1.0,"amplitude":1.0}],"fm":{"modulator_typ":"sine","ratio":1.0,"index_start":1.2,"index_ende":0.15,"index_decay_s":0.4,"hinweis":"Modulationsindex = Hub in Radiant; Web Audio: modulatorGain = index · modulatorFrequenz"},"filter":{"typ":"lowpass","cutoff_hz":2500,"q":0.6},"huellkurve":{"attack_s":0.006,"decay_s":0.5,"sustain":0.25,"release_s":0.15,"form":"exponential decay"},"gain":0.17,"vibrato":null,"hall_hinweis":{"send":0.12,"dauer_s":1.2}}},"layers":[{"id":"uwe","name":"Uwe","inst":"uwe","notes":[[38,0.0,1.8,0.8],[45,0.0,1.8,0.65],[50,0.0,1.8,0.7]],"total":1.8,"kontur":"Ruhender Grundakkord: D2 mit Quinte A2 und Oktave D3, gleichzeitig angeschlagen – steht für den Inhaber als Fundament.","simul":true,"register":"D2–D3"},{"id":"grok_bots","name":"Grok-Bots","inst":"grok_bots","notes":[[62,0.0,0.36,0.7],[64,0.4,0.36,0.7],[67,0.8,0.36,0.72],[69,1.2,0.45,0.8]],"total":1.65,"kontur":"Aufsteigende Stufen D4–E4–G4–A4, offen endend – die zusammenarbeitenden Grok-Bots.","simul":false,"register":"H3–D5"},{"id":"hermes","name":"Hermes-Ebene inkl. RKW-Cockpit","inst":"hermes","notes":[[50,0.0,0.34,0.75],[55,0.38,0.34,0.7],[57,0.76,0.34,0.72],[55,1.14,0.55,0.7]],"total":1.69,"kontur":"Bogen D3–G3–A3–G3: aufwärts und zurück, wie ein Pendel/Sync zwischen den lokalen Hermes-Agenten und dem RKW-Cockpit.","simul":false,"register":"D3–D4"},{"id":"scouts","name":"Scouts","inst":"scouts","notes":[[86,0.0,0.4,0.65],[90,0.45,0.4,0.68],[91,0.9,0.8,0.75]],"total":1.7,"kontur":"Heller Ruf D6–Fis6–G6, aufsteigend in die Höhe – Ausschau halten.","simul":false,"register":"D6–H6"},{"id":"mediteam","name":"MediTeam","inst":"mediteam","notes":[[86,0.0,0.38,0.65],[81,0.4,0.38,0.65],[79,0.8,0.38,0.65],[74,1.2,0.55,0.7]],"total":1.75,"kontur":"Sanft absteigend D6–A5–G5–D5, wie ein beruhigendes Ausatmen, mündet auf D5.","simul":false,"register":"D5–D6"},{"id":"philosophen_hain","name":"Philosophen-Hain","inst":"philosophen_hain","notes":[[62,0.0,0.34,0.72],[69,0.36,0.34,0.7],[66,0.72,0.34,0.68],[74,1.08,0.55,0.75]],"total":1.63,"kontur":"Rosary-D6-Leitmotiv D4–A4–Fis4–D5 (MOTIF0 aus assets/d6-hex.js) – Harfe im Hain.","simul":false,"register":"D4–E5"},{"id":"rechner","name":"Rechner/PCs","inst":"rechner","notes":[[40,0.0,0.45,0.75],[47,0.5,0.45,0.7],[52,1.0,0.7,0.75]],"total":1.7,"kontur":"Tiefer Quart-Quint-Sprung E2–H2–E3, gleichmäßig pulsierend – die Rechner im Heimnetz und die Laufzeiten.","simul":false,"register":"E2–G3"}],"nodes":[{"id":"uwe","name":"Archbishop Dr. (h.c.mult.) Uwe A. E. Rosenkranz, MA, DD","layer":"uwe","inst":"uwe","notes":[[38,0.0,0.2,0.72],[40,0.22,0.2,0.68],[45,0.44,0.4,0.7]],"total":0.84},{"id":"regiedirektor","name":"Grok Regiedirektor","layer":"grok_bots","inst":"grok_bots","notes":[[59,0.0,0.2,0.72],[62,0.22,0.2,0.68],[67,0.44,0.4,0.7]],"total":0.84},{"id":"regie","name":"Regie","layer":"grok_bots","inst":"grok_bots","notes":[[59,0.0,0.17,0.72],[62,0.19,0.17,0.68],[64,0.38,0.17,0.68],[71,0.57,0.38,0.7]],"total":0.95},{"id":"cos","name":"Chief of Staff","layer":"grok_bots","inst":"grok_bots","notes":[[59,0.0,0.24,0.72],[64,0.26,0.42,0.7]],"total":0.68},{"id":"mathe","name":"Mathe-Prof","layer":"grok_bots","inst":"grok_bots","notes":[[62,0.0,0.38,0.72],[59,0.4,0.14,0.68],[66,0.56,0.36,0.7]],"total":0.92},{"id":"rosary2","name":"SC-06 • Rosary2 · Watchdog","layer":"grok_bots","inst":"grok_bots","notes":[[62,0.0,0.11,0.72],[59,0.13,0.11,0.68],[62,0.26,0.24,0.68],[69,0.52,0.44,0.7]],"total":0.96},{"id":"afk","name":"AlphaFold-Kulturen","layer":"grok_bots","inst":"grok_bots","notes":[[64,0.0,0.13,0.72],[66,0.15,0.13,0.68],[59,0.3,0.62,0.7]],"total":0.92},{"id":"marvin","name":"Marvin ROSARYX","layer":"grok_bots","inst":"grok_bots","notes":[[64,0.0,0.44,0.72],[59,0.46,0.22,0.7]],"total":0.68},{"id":"esg","name":"ESG-Cockpit","layer":"grok_bots","inst":"grok_bots","notes":[[64,0.0,0.34,0.72],[66,0.36,0.12,0.68],[67,0.5,0.12,0.68],[59,0.64,0.34,0.7]],"total":0.98},{"id":"hermes_cos","name":"Hermes-CoS","layer":"grok_bots","inst":"grok_bots","notes":[[69,0.0,0.2,0.72],[64,0.22,0.2,0.68],[62,0.44,0.4,0.7]],"total":0.84},{"id":"gemini","name":"Google Gemini","layer":"grok_bots","inst":"grok_bots","notes":[[66,0.0,0.17,0.72],[64,0.19,0.17,0.68],[59,0.38,0.17,0.68],[66,0.57,0.38,0.7]],"total":0.95},{"id":"gem_neon","name":"Gemini Neon","layer":"grok_bots","inst":"grok_bots","notes":[[62,0.0,0.14,0.72],[66,0.16,0.6,0.7]],"total":0.76},{"id":"gem_carbon","name":"Gemini Carbon","layer":"grok_bots","inst":"grok_bots","notes":[[66,0.0,0.38,0.72],[67,0.4,0.14,0.68],[74,0.56,0.36,0.7]],"total":0.92},{"id":"gem_hydrogen","name":"Gemini Hydrogen","layer":"grok_bots","inst":"grok_bots","notes":[[67,0.0,0.11,0.72],[71,0.13,0.11,0.68],[66,0.26,0.24,0.68],[64,0.52,0.44,0.7]],"total":0.96},{"id":"gem_swarm","name":"Gemini-Agentenschwarm (im Aufbau)","layer":"grok_bots","inst":"grok_bots","notes":[[67,0.0,0.13,0.72],[69,0.15,0.13,0.68],[64,0.3,0.62,0.7]],"total":0.92},{"id":"sw_dir","name":"Dirigent (Gemini-Schwarm)","layer":"grok_bots","inst":"grok_bots","notes":[[66,0.0,0.24,0.72],[69,0.26,0.42,0.7]],"total":0.68},{"id":"sw_lekt","name":"Drehbuch-Lektor","layer":"grok_bots","inst":"grok_bots","notes":[[69,0.0,0.34,0.72],[74,0.36,0.12,0.68],[69,0.5,0.12,0.68],[74,0.64,0.34,0.7]],"total":0.98},{"id":"sw_shot","name":"Shot-Zerleger","layer":"grok_bots","inst":"grok_bots","notes":[[71,0.0,0.2,0.72],[74,0.22,0.2,0.68],[69,0.44,0.4,0.7]],"total":0.84},{"id":"sw_render","name":"Render-Läufer","layer":"grok_bots","inst":"grok_bots","notes":[[71,0.0,0.17,0.72],[67,0.19,0.17,0.68],[71,0.38,0.17,0.68],[67,0.57,0.38,0.7]],"total":0.95},{"id":"sw_action","name":"Action-Autor","layer":"grok_bots","inst":"grok_bots","notes":[[67,0.0,0.44,0.72],[71,0.46,0.22,0.7]],"total":0.68},{"id":"sw_start","name":"Startbild-Schmied","layer":"grok_bots","inst":"grok_bots","notes":[[74,0.0,0.38,0.72],[67,0.4,0.14,0.68],[69,0.56,0.36,0.7]],"total":0.92},{"id":"sw_qc","name":"QC-Gutachter","layer":"grok_bots","inst":"grok_bots","notes":[[74,0.0,0.11,0.72],[66,0.13,0.11,0.68],[64,0.26,0.24,0.68],[62,0.52,0.44,0.7]],"total":0.96},{"id":"sw_asm","name":"Assembler","layer":"grok_bots","inst":"grok_bots","notes":[[62,0.0,0.13,0.72],[64,0.15,0.13,0.68],[69,0.3,0.62,0.7]],"total":0.92},{"id":"sw_intro","name":"Intro-3D-Bauer","layer":"grok_bots","inst":"grok_bots","notes":[[69,0.0,0.14,0.72],[74,0.16,0.6,0.7]],"total":0.76},{"id":"sw_skill","name":"Skill-Bibliothekar","layer":"grok_bots","inst":"grok_bots","notes":[[62,0.0,0.34,0.72],[64,0.36,0.12,0.68],[66,0.5,0.12,0.68],[74,0.64,0.34,0.7]],"total":0.98},{"id":"gsm","name":"Hermes Multi-PC Sync Master","layer":"hermes","inst":"hermes","notes":[[50,0.0,0.2,0.72],[52,0.22,0.2,0.68],[57,0.44,0.4,0.7]],"total":0.84},{"id":"cockpit","name":"RKW-Cockpit","layer":"hermes","inst":"hermes","notes":[[50,0.0,0.17,0.72],[52,0.19,0.17,0.68],[54,0.38,0.17,0.68],[62,0.57,0.38,0.7]],"total":0.95},{"id":"ex01","name":"EX-01","layer":"hermes","inst":"hermes","notes":[[50,0.0,0.24,0.72],[54,0.26,0.42,0.7]],"total":0.68},{"id":"ex02","name":"EX-02","layer":"hermes","inst":"hermes","notes":[[52,0.0,0.38,0.72],[50,0.4,0.14,0.68],[55,0.56,0.36,0.7]],"total":0.92},{"id":"ex03","name":"EX-03","layer":"hermes","inst":"hermes","notes":[[52,0.0,0.11,0.72],[50,0.13,0.11,0.68],[52,0.26,0.24,0.68],[59,0.52,0.44,0.7]],"total":0.96},{"id":"ex04","name":"EX-04","layer":"hermes","inst":"hermes","notes":[[54,0.0,0.13,0.72],[55,0.15,0.13,0.68],[50,0.3,0.62,0.7]],"total":0.92},{"id":"dir01","name":"DIR-01 • Conductor","layer":"hermes","inst":"hermes","notes":[[54,0.0,0.44,0.72],[50,0.46,0.22,0.7]],"total":0.68},{"id":"dir02","name":"DIR-02","layer":"hermes","inst":"hermes","notes":[[54,0.0,0.34,0.72],[55,0.36,0.12,0.68],[57,0.5,0.12,0.68],[50,0.64,0.34,0.7]],"total":0.98},{"id":"maps","name":"MAPS (3 Knoten)","layer":"hermes","inst":"hermes","notes":[[59,0.0,0.2,0.72],[54,0.22,0.2,0.68],[52,0.44,0.4,0.7]],"total":0.84},{"id":"wiki","name":"WIKI (2 Knoten)","layer":"hermes","inst":"hermes","notes":[[55,0.0,0.17,0.72],[54,0.19,0.17,0.68],[50,0.38,0.17,0.68],[55,0.57,0.38,0.7]],"total":0.95},{"id":"loops","name":"Self-Learning Loops / Auto-Improvement","layer":"hermes","inst":"hermes","notes":[[52,0.0,0.14,0.72],[55,0.16,0.6,0.7]],"total":0.76},{"id":"trig_m","name":"Manual Trigger","layer":"hermes","inst":"hermes","notes":[[55,0.0,0.38,0.72],[62,0.4,0.14,0.68],[59,0.56,0.36,0.7]],"total":0.92},{"id":"trig_a","name":"Auto Trigger","layer":"hermes","inst":"hermes","notes":[[57,0.0,0.11,0.72],[62,0.13,0.11,0.68],[55,0.26,0.24,0.68],[54,0.52,0.44,0.7]],"total":0.96},{"id":"vercel","name":"Vercel-App","layer":"hermes","inst":"hermes","notes":[[57,0.0,0.13,0.72],[59,0.15,0.13,0.68],[54,0.3,0.62,0.7]],"total":0.92},{"id":"daten_scout","name":"Daten-Scout","layer":"scouts","inst":"scouts","notes":[[86,0.0,0.2,0.72],[88,0.22,0.2,0.68],[93,0.44,0.4,0.7]],"total":0.84},{"id":"sc01","name":"SC-01","layer":"scouts","inst":"scouts","notes":[[86,0.0,0.17,0.72],[88,0.19,0.17,0.68],[90,0.38,0.17,0.68],[95,0.57,0.38,0.7]],"total":0.95},{"id":"sc02","name":"SC-02","layer":"scouts","inst":"scouts","notes":[[86,0.0,0.24,0.72],[90,0.26,0.42,0.7]],"total":0.68},{"id":"sc03","name":"SC-03","layer":"scouts","inst":"scouts","notes":[[88,0.0,0.38,0.72],[86,0.4,0.14,0.68],[91,0.56,0.36,0.7]],"total":0.92},{"id":"sc04","name":"SC-04","layer":"scouts","inst":"scouts","notes":[[88,0.0,0.11,0.72],[90,0.13,0.11,0.68],[93,0.26,0.24,0.68],[88,0.52,0.44,0.7]],"total":0.96},{"id":"sc05","name":"SC-05","layer":"scouts","inst":"scouts","notes":[[90,0.0,0.13,0.72],[91,0.15,0.13,0.68],[86,0.3,0.62,0.7]],"total":0.92},{"id":"sc07","name":"SC-07","layer":"scouts","inst":"scouts","notes":[[90,0.0,0.44,0.72],[86,0.46,0.22,0.7]],"total":0.68},{"id":"doc","name":"DOC","layer":"mediteam","inst":"mediteam","notes":[[74,0.0,0.2,0.72],[76,0.22,0.2,0.68],[81,0.44,0.4,0.7]],"total":0.84},{"id":"m_ern","name":"MediTeam Ernährung","layer":"mediteam","inst":"mediteam","notes":[[74,0.0,0.17,0.72],[76,0.19,0.17,0.68],[78,0.38,0.17,0.68],[86,0.57,0.38,0.7]],"total":0.95},{"id":"m_bew","name":"MediTeam Bewegung & Gelenke","layer":"mediteam","inst":"mediteam","notes":[[74,0.0,0.24,0.72],[78,0.26,0.42,0.7]],"total":0.68},{"id":"m_sch","name":"MediTeam Schlaf","layer":"mediteam","inst":"mediteam","notes":[[76,0.0,0.38,0.72],[74,0.4,0.14,0.68],[79,0.56,0.36,0.7]],"total":0.92},{"id":"m_af","name":"MediTeam AlphaFold","layer":"mediteam","inst":"mediteam","notes":[[76,0.0,0.11,0.72],[74,0.13,0.11,0.68],[76,0.26,0.24,0.68],[83,0.52,0.44,0.7]],"total":0.96},{"id":"evidenz","name":"MediTeam Evidenzprüfer","layer":"mediteam","inst":"mediteam","notes":[[78,0.0,0.13,0.72],[79,0.15,0.13,0.68],[74,0.3,0.62,0.7]],"total":0.92},{"id":"archy","name":"ARCHY","layer":"philosophen_hain","inst":"philosophen_hain","notes":[[62,0.0,0.2,0.72],[66,0.22,0.2,0.68],[69,0.44,0.4,0.7]],"total":0.84},{"id":"buecher","name":"Bücher-Scout","layer":"philosophen_hain","inst":"philosophen_hain","notes":[[62,0.0,0.17,0.72],[64,0.19,0.17,0.68],[67,0.38,0.17,0.68],[74,0.57,0.38,0.7]],"total":0.95},{"id":"fidelio","name":"Fidelio","layer":"philosophen_hain","inst":"philosophen_hain","notes":[[64,0.0,0.24,0.72],[67,0.26,0.42,0.7]],"total":0.68},{"id":"pc1","name":"PC-1","layer":"rechner","inst":"rechner","notes":[[40,0.0,0.2,0.72],[42,0.22,0.2,0.68],[47,0.44,0.4,0.7]],"total":0.84},{"id":"pc2","name":"PC-2","layer":"rechner","inst":"rechner","notes":[[40,0.0,0.17,0.72],[42,0.19,0.17,0.68],[43,0.38,0.17,0.68],[52,0.57,0.38,0.7]],"total":0.95},{"id":"pc3","name":"PC-3","layer":"rechner","inst":"rechner","notes":[[40,0.0,0.24,0.72],[43,0.26,0.42,0.7]],"total":0.68},{"id":"pc4","name":"PC-4","layer":"rechner","inst":"rechner","notes":[[42,0.0,0.38,0.72],[40,0.4,0.14,0.68],[45,0.56,0.36,0.7]],"total":0.92},{"id":"rt_colab","name":"Colab Pro+ (G4)","layer":"rechner","inst":"rechner","notes":[[42,0.0,0.11,0.72],[40,0.13,0.11,0.68],[42,0.26,0.24,0.68],[50,0.52,0.44,0.7]],"total":0.96},{"id":"rt_kaggle","name":"Kaggle (L4/A100)","layer":"rechner","inst":"rechner","notes":[[43,0.0,0.13,0.72],[45,0.15,0.13,0.68],[40,0.3,0.62,0.7]],"total":0.92},{"id":"rt_anti","name":"Antigravity","layer":"rechner","inst":"rechner","notes":[[43,0.0,0.44,0.72],[40,0.46,0.22,0.7]],"total":0.68},{"id":"rt_repo","name":"Repo Rosary-mom/gemini-schwarm","layer":"rechner","inst":"rechner","notes":[[43,0.0,0.34,0.72],[45,0.36,0.12,0.68],[47,0.5,0.12,0.68],[40,0.64,0.34,0.7]],"total":0.98}],"harp":{"attack_s":0.005,"decay_s":1.5,"sustain":0.0,"release_s":1.5,"form":"exp. Anstieg auf Spitzenpegel in 5 ms, danach exponentielles Abklingen bis −60 dB nach 1,5 s (Web Audio: exponentialRampToValueAtTime(0.0001, t+1.5))","erlaubt_decay_s":[1.2,1.8]},"master":0.8};
 </script>
@@ -1068,6 +1076,7 @@ function setMode(m){
   document.querySelectorAll("header [data-mode]").forEach(function(b){b.setAttribute("aria-selected",b.dataset.mode===m?"true":"false");});
   document.querySelectorAll(".grp").forEach(function(g){g.classList.toggle("show",g.dataset.g===m);});
   $("btnPlay").disabled=!(m==="bach"||m==="cues"||m==="motive"||m==="engel");
+  if($("btnSave"))$("btnSave").disabled=$("btnPlay").disabled;
   $("lblInst").style.display=(m==="engel")?"none":"";engelRings=null;capEng=null;capBlue=null;blueMarks=[];
   chordLayers.forEach(function(c){if(c.death==null)c.death=now;});trail=[];bassFx=[];
   var f=$("folge");f.innerHTML="";$("cueInfo").textContent="";
@@ -1116,6 +1125,7 @@ $("spar").addEventListener("change",function(){S.spar=this.checked;if(E){E.revOu
   sel.addEventListener("change",function(){var v=this.value==="schnell"?"schnell":"stabil";if(v===S.lat)return;S.lat=v;
     try{localStorage.setItem("rosary-qz-latenz",v);}catch(e){}
     LOOKAHEAD=latSpec().look;if(E)swapEngine();});})();
+$("btnSave").addEventListener("click",saveBegleitspur);
 $("oq").addEventListener("change",function(){S.oq=this.checked;if(seq&&S.mode==="bach"){startSeq(buildBach);}});
 $("oqVar").addEventListener("change",function(){S.oqVar=this.value;if(seq&&S.mode==="bach"){startSeq(buildBach);}});
 document.querySelectorAll("input[data-st]").forEach(function(c){c.addEventListener("change",function(){S[c.dataset.st]=c.checked;
@@ -1321,6 +1331,103 @@ function updateLoad(ts){
 window.addEventListener("resize",resize);
 if(window.ResizeObserver)new ResizeObserver(resize).observe($("stagewrap"));
 
+/* ---------- Begleitspur: Offline-Render auf dem Gerät, WAV + IndexedDB ---------- */
+function pieceLabel(){
+  if(S.mode==="bach")return "Quintenzirkel · Bach C-Dur";
+  if(S.mode==="cues")return "Quintenzirkel · Film-Cues "+(S.cue==="alle"?"M2-15…19":S.cue);
+  if(S.mode==="motive"){
+    if(S.node){var n=DATA.nodes.filter(function(x){return x.id===S.node;})[0];return "Quintenzirkel · "+(n?n.name:"Motiv");}
+    var l=DATA.layers.filter(function(x){return x.id===S.layer;})[0];return "Quintenzirkel · "+(l?l.name:"Motiv");
+  }
+  if(S.mode==="engel")return S.eAbl==="trauer"?"Quintenzirkel · Trauermarsch":"Quintenzirkel · Engel-Blues";
+  return "";
+}
+function saveStatus(t){var el=$("saveInfo");if(el)el.textContent=t;}
+function staggerOffline(eng,t0,plan){
+  ["bass","fag","chor","tuba","pos"].forEach(function(k){
+    var g=eng.grp[k].gain;
+    if(!plan){g.setValueAtTime(1,0);return;}
+    g.setValueAtTime(0,0);
+    var a=t0+plan[k],b=Math.max(a+MINR,a+plan.fade);
+    if(a>0)g.setValueAtTime(0,a);
+    g.linearRampToValueAtTime(1,b);
+  });
+}
+function wavStereo(buf){
+  var n=buf.length,sr=buf.sampleRate,nc=Math.min(2,buf.numberOfChannels),bytes=nc*n*2;
+  var ab=new ArrayBuffer(44+bytes),dv=new DataView(ab),o=44;
+  function ws(off,s){for(var i=0;i<s.length;i++)dv.setUint8(off+i,s.charCodeAt(i));}
+  ws(0,"RIFF");dv.setUint32(4,36+bytes,true);ws(8,"WAVE");ws(12,"fmt ");
+  dv.setUint32(16,16,true);dv.setUint16(20,1,true);dv.setUint16(22,nc,true);
+  dv.setUint32(24,sr,true);dv.setUint32(28,sr*nc*2,true);dv.setUint16(32,nc*2,true);dv.setUint16(34,16,true);
+  ws(36,"data");dv.setUint32(40,bytes,true);
+  var L=buf.getChannelData(0),R=buf.getChannelData(nc-1);
+  for(var i=0;i<n;i++){
+    var a=Math.max(-1,Math.min(1,L[i])),b=Math.max(-1,Math.min(1,R[i]));
+    dv.setInt16(o,a<0?a*0x8000:a*0x7fff,true);o+=2;
+    if(nc===2){dv.setInt16(o,b<0?b*0x8000:b*0x7fff,true);o+=2;}
+  }
+  return ab;
+}
+function bufPeak(buf){
+  var m=0;
+  for(var c=0;c<buf.numberOfChannels;c++){var d=buf.getChannelData(c);for(var i=0;i<d.length;i++){var v=Math.abs(d[i]);if(v>m)m=v;}}
+  return m;
+}
+var saving=false;
+function saveBegleitspur(){
+  if(saving)return;
+  var build=builderFor(S.mode);
+  if(!build){saveStatus("In diesem Modus gibt es kein Stück. Bitte Bach, Film-Cues, ein Motiv oder Engel-Blues wählen.");return;}
+  if(!window.QzBegleitung){saveStatus("Lokaler Speicher fehlt.");return;}
+  var label=pieceLabel(),sq;
+  try{sq=build();}catch(e){saveStatus("Fehler: "+e.message);return;}
+  if(!sq||!sq.audio||!sq.audio.length){saveStatus("Nichts zu rendern.");return;}
+  saving=true;$("btnSave").disabled=true;
+  saveStatus("Graph wird angelegt …");
+  setTimeout(function(){
+    var t0=0.15,tail=3.2,dur=sq.total+tail,sr=44100,len=Math.ceil(sr*dur);
+    var oc,eng;
+    try{
+      oc=new OfflineAudioContext(2,len,sr);
+      eng=makeEngine(oc,($("vol").value/100));
+      if(S.spar)eng.revOut.gain.setValueAtTime(0,0);
+      var plan=staggerPlan(S.mode);
+      staggerOffline(eng,t0,plan);
+      var comp=SEQ_BUS*(sq.comp||1),lv={};
+      ["main","bass","fag","chor","tuba","pos"].forEach(function(k){var g=oc.createGain();g.gain.value=comp;g.connect(eng.grp[k]);lv[k]=g;});
+      sq.audio.slice().sort(function(a,b){return a.t-b.t;}).forEach(function(a){
+        var gk=grpKey(a.grp);
+        if(plan&&gk!=="main"&&a.t+a.dur+0.3<plan[gk])return;
+        voice(eng,a.inst,a.midi,t0+a.t,a.dur,a.vel,lv[gk],a.cents,a.glide,a.grp,a.opt);
+      });
+      var marks=[],step=Math.max(1,dur/8);
+      for(var t=step;t<dur-0.05;t+=step)marks.push(t);
+      marks.forEach(function(tm,i){oc.suspend(tm).then(function(){saveStatus("Rendern … "+Math.round((i+1)/marks.length*100)+" %");return oc.resume();});});
+    }catch(e){saving=false;$("btnSave").disabled=false;saveStatus("Fehler: "+(e&&e.message?e.message:e));return;}
+    saveStatus("Rendern … 0 %");
+    oc.startRendering().then(function(buf){
+      var peak=bufPeak(buf);
+      if(!(peak>1e-5)){saveStatus("Die Spur ist stumm. Nichts gespeichert.");return;}
+      var db=20*Math.log10(peak);
+      var wav=wavStereo(buf);
+      var rec={id:"t"+Date.now().toString(36)+Math.random().toString(36).slice(2,6),name:label,created:Date.now(),seconds:+buf.duration.toFixed(2),peakDb:+db.toFixed(2),wav:wav};
+      saveStatus("Speichern …");
+      return QzBegleitung.put(rec).then(function(){
+        var blob=new Blob([wav],{type:"audio/wav"}),dl=$("saveDl");
+        if(dl._url)URL.revokeObjectURL(dl._url);
+        dl._url=URL.createObjectURL(blob);
+        dl.href=dl._url;
+        dl.download=label.replace(/[^\wÄÖÜäöüß.\- ]+/g," ").trim().replace(/\s+/g,"-")+".wav";
+        dl.hidden=false;dl.classList.add("show");
+        try{dl.click();}catch(e){}
+        saveStatus("Gespeichert: "+label+" · "+Math.round(buf.duration)+" s · Spitze "+db.toFixed(1).replace(".",",")+" dBFS. WAV liegt nur auf diesem Gerät, für „Stimme aufnehmen“.");
+      });
+    }).catch(function(e){saveStatus("Fehler: "+(e&&e.message?e.message:e));})
+      .then(function(){saving=false;if($("btnSave"))$("btnSave").disabled=!(S.mode==="bach"||S.mode==="cues"||S.mode==="motive"||S.mode==="engel");});
+  },40);
+}
+
 /* ---------- Test-/Messhilfe: Offline-Rendern (nur Messung, kein Hören) ---------- */
 window.__messen=function(what){
   var sr=44100,dur=what==="bach"?36:what==="hover"?8:10,oc=new OfflineAudioContext(2,sr*dur,sr),Eo=makeEngine(oc,1),sq;
@@ -1369,7 +1476,7 @@ if(/modus=wallpaper/.test(qs)){document.body.classList.add("clean");}
 resize();
 setMode(/modus=wallpaper/.test(qs)?"liss":(qs.match(/modus=(bach|cues|frei|liss|motive|engel)/)||[0,"bach"])[1]);
 requestAnimationFrame(render);
-window.__dbg={get E(){return E;},set E(v){E=v;},get bus(){return bus;},set bus(v){bus=v;},get seq(){return seq;},set seq(v){seq=v;},get liveSeqs(){return liveSeqs;},set liveSeqs(v){liveSeqs=v;},get LOOKAHEAD(){return LOOKAHEAD;},latSpec:latSpec,makeEngine:makeEngine,prewarm:prewarm,startSeq:startSeq,stopSeq:stopSeq,buildBach:buildBach,buildCues:buildCues,buildMotifSel:buildMotifSel,buildEngel:buildEngel,wallpaperPluck:wallpaperPluck,voice:voice,hz:hz,scheduleAudio:scheduleAudio,killTimer:function(){if(schedTimer){clearInterval(schedTimer);schedTimer=null;}},S:S,ORDER:ORDER};
+window.__dbg={get E(){return E;},set E(v){E=v;},get bus(){return bus;},set bus(v){bus=v;},get seq(){return seq;},set seq(v){seq=v;},get liveSeqs(){return liveSeqs;},set liveSeqs(v){liveSeqs=v;},get LOOKAHEAD(){return LOOKAHEAD;},latSpec:latSpec,pieceLabel:pieceLabel,makeEngine:makeEngine,prewarm:prewarm,startSeq:startSeq,stopSeq:stopSeq,buildBach:buildBach,buildCues:buildCues,buildMotifSel:buildMotifSel,buildEngel:buildEngel,wallpaperPluck:wallpaperPluck,voice:voice,hz:hz,scheduleAudio:scheduleAudio,killTimer:function(){if(schedTimer){clearInterval(schedTimer);schedTimer=null;}},S:S,ORDER:ORDER};
 })();
 </script>
 <script>if("serviceWorker" in navigator&&location.protocol!=="file:")navigator.serviceWorker.register("../service-worker.js",{scope:"../"});</script>
