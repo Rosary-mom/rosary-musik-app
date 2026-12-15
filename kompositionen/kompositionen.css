@@ -1,0 +1,58 @@
+/* Eigene Kompositionen: gleiche Hausfarben und Schriften wie theme.css */
+#ko{max-width:900px;margin:0 auto;padding:8px 16px 48px}
+#ko h1{margin:.45em 0 .2em}
+.ko-lead{font-size:18px;line-height:1.45;margin:0 0 8px}
+.ko-card{
+  background:#fbf6ea;
+  border:2px solid var(--gold);
+  border-radius:12px;
+  padding:16px 18px;
+  margin:14px 0;
+}
+.ko-card.ko-favcard{border-color:var(--bord)}
+.ko-card h2{margin:0 0 4px;font-size:26px}
+.ko-meta{margin:0;font-size:16px;line-height:1.4}
+.ko-fav{
+  display:inline-block;
+  margin-left:8px;
+  background:var(--gold);
+  color:var(--ink);
+  font-family:var(--f-text);
+  font-weight:800;
+  font-style:normal;
+  font-size:13px;
+  letter-spacing:.04em;
+  text-transform:uppercase;
+  border-radius:999px;
+  padding:2px 8px;
+  vertical-align:middle;
+}
+.ko-note{margin:10px 0 4px;font-size:17px;line-height:1.4}
+.ko-lic{margin:0 0 12px;font-size:14px;line-height:1.4}
+.ko-card audio{display:block;width:100%;margin:4px 0 12px}
+.ko-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.ko-actions button,.ko-dl{
+  min-height:48px;
+  padding:10px 14px;
+  border-radius:8px;
+  font-size:16px;
+  box-sizing:border-box;
+}
+.ko-dl{
+  display:inline-flex;
+  align-items:center;
+  background:#fbf6ea;
+  border:2px solid var(--bord);
+  text-decoration:none!important;
+  font-weight:700;
+}
+.ko-status{min-height:1.4em;margin:8px 0 0;font-size:15px}
+#ko button:disabled{opacity:.55}
+.ko-actions button:focus-visible,.ko-dl:focus-visible,#ko audio:focus-visible{
+  outline:3px solid #0066cc;
+  outline-offset:3px;
+}
+@media(max-width:560px){
+  .ko-actions{flex-direction:column;align-items:stretch}
+  .ko-actions button,.ko-dl{justify-content:center;text-align:center}
+}
