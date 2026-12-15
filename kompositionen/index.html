@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#6b1028">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" href="../icon-192.png">
+<title>Eigene Kompositionen · Rosary Musik</title>
+<link rel="stylesheet" href="../assets/theme.css">
+<link rel="stylesheet" href="kompositionen.css">
+</head>
+<body>
+<div class="rm-top"><img src="../assets/rosary-logo.png" alt="Rosary · Care 4 Life, Protect &amp; Heal"><span class="rm-title">Rosary Musik</span><a href="../">← Start</a></div>
+<main id="ko">
+  <h1>Eigene Kompositionen</h1>
+  <p class="ko-lead">Deine eigenen Stücke, auch für den Film. Höre eine Fassung an, lade sie herunter oder nimm sie als Begleitspur in die <a href="../stimme/">Aufnahme</a> mit. Weitere Titel ergänzt du später in der Liste.</p>
+  <div id="ko-list" aria-live="polite"></div>
+</main>
+<script src="../assets/qz-begleitung.js"></script>
+<script src="kompositionen.js"></script>
+<script>if("serviceWorker" in navigator&&location.protocol!=="file:")navigator.serviceWorker.register("../service-worker.js",{scope:"../"});</script>
+</body>
+</html>

@@ -1,7 +1,7 @@
 {
   "name": "Rosary Musik",
   "short_name": "Rosary Musik",
-  "description": "Sphärenharfe, Music Tree, Quintenzirkel und Noteneditor – offline spielbar",
+  "description": "Sphärenharfe, Music Tree, Quintenzirkel, eigene Kompositionen und Noteneditor – offline spielbar",
   "lang": "de",
   "start_url": "./",
   "scope": "./",
