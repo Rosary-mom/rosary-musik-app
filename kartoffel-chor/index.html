@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#6b1028">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" href="../icon-192.png">
+<title>Der Kartoffel-Chor · Rosary Musik</title>
+<link rel="stylesheet" href="../assets/theme.css">
+<link rel="stylesheet" href="kartoffel-chor.css">
+</head>
+<body>
+<div class="rm-top"><img src="../assets/rosary-logo.png" alt="Rosary · Care 4 Life, Protect &amp; Heal"><span class="rm-title">Rosary Musik</span><a href="../">← Start</a></div>
+<main id="kc">
+  <h1>Der Kartoffel-Chor</h1>
+  <p class="kc-lead">Stimmen- und Klangbibliothek für spätere Musikclips und Filme. 24 Emotionsfamilien, je eine weibliche und eine männliche Hörprobe, dazu Knolla, der Pommes-Chor und die Chips-Rhythmusgruppe.</p>
+
+  <p class="kc-credit" role="note">
+    Pflicht-Namensnennung:
+    <a href="https://huggingface.co/SebastianBodza/Kartoffel-TinyVoca-v0.4" target="_blank" rel="noopener noreferrer">*Kartoffel-TinyVoca von SebastianBodza (CC-BY-4.0)</a>
+  </p>
+
+  <figure class="kc-label">
+    <img src="img/kartoffel-chor-label.png" width="1600" height="1000" alt="Label Der Kartoffel-Chor: Knolla mit Kopfhörern und Mikrofon, 73 Stimmen – ein Herz voller Gefühle">
+    <figcaption>Label · <a href="img/kartoffel-chor-label.png" download="kartoffel-chor-label.png">Label herunterladen</a> · <a href="img/kartoffel-chor-label-overlay-640.png" download="kartoffel-chor-label-overlay-640.png">Overlay für Film (640 px)</a> · <a href="img/kartoffel-chor-label-transparent-1600.png" download="kartoffel-chor-label-transparent-1600.png">Transparentes Label (1600 px)</a></figcaption>
+  </figure>
+
+  <nav class="kc-jump" aria-label="Abschnitte">
+    <a href="#hoerreise">Hörreise</a>
+    <a href="#demo">Demo</a>
+    <a href="#familien">24 Familien</a>
+    <a href="#gifs">GIFs</a>
+    <a href="#landkarte">153 Emotionen</a>
+  </nav>
+
+  <section id="hoerreise">
+    <h2>Hörreise</h2>
+    <p>Alle 24 Familien in einem Durchgang, etwa 4:12 Minuten. Der Erzähler kündigt jede Familie an, danach folgen dieselben Sätze mit weiblicher und männlicher Stimme.</p>
+    <div class="kc-player">
+      <audio controls preload="metadata" src="audio/emo-hoerreise.mp3" aria-label="Hörreise durch die 24 Emotionsfamilien"></audio>
+      <a class="kc-dl" href="audio/emo-hoerreise.mp3" download="emo-hoerreise.mp3">Herunterladen</a>
+    </div>
+  </section>
+
+  <section id="demo">
+    <h2>Demo: Knolla, die singende Kartoffel</h2>
+    <p>Fabel aus dem Hain der Weisen, etwa 79 Sekunden. Erzähler im Wechsel mit Emotionsstimmen.</p>
+    <div class="kc-player">
+      <audio controls preload="metadata" src="audio/demo-emotionen.mp3" aria-label="Demo Knolla, die singende Kartoffel"></audio>
+      <a class="kc-dl" href="audio/demo-emotionen.mp3" download="demo-emotionen.mp3">Herunterladen</a>
+    </div>
+  </section>
+
+  <section id="familien">
+    <h2>Hörproben der 24 Familien</h2>
+    <p>Jede Karte zeigt den gesprochenen Satz, die Stimm-Kennung und das Tempo. Weiblich (♀) und männlich (♂) lassen sich einzeln anhören und herunterladen. Die Zuordnung folgt der Geschlechtsprüfung vom 19.12.2026: 29 weibliche und 30 männliche Stimmen. 14 Stimmen mit unklarem Geschlecht bleiben ungenutzt.</p>
+    <div id="kc-families" class="kc-grid" aria-live="polite"></div>
+  </section>
+
+  <section id="gifs">
+    <h2>Animierte Maskottchen</h2>
+    <p>Neun Schleifen für Clips und Filme: Knolla in sieben Stimmungen, der singende Pommes-Chor und die Chips-Rhythmusgruppe.</p>
+    <div id="kc-gifs" class="kc-gifgrid"></div>
+  </section>
+
+  <section id="landkarte">
+    <h2>EMO-Landkarte: 153 Emotionen</h2>
+    <p id="kc-quelle"></p>
+    <div class="kc-filters">
+      <label>Suche
+        <input type="search" id="kc-q" placeholder="z. B. Freude, Geborgenheit, m07, f29" autocomplete="off">
+      </label>
+      <label>Familie
+        <select id="kc-fam"></select>
+      </label>
+    </div>
+    <p id="kc-count" class="kc-count" role="status" aria-live="polite"></p>
+    <div class="kc-tablewrap">
+      <table id="kc-table">
+        <thead>
+          <tr>
+            <th scope="col">#</th>
+            <th scope="col">Emotion</th>
+            <th scope="col">Familie</th>
+            <th scope="col">♀ Stimme</th>
+            <th scope="col">♂ Stimme</th>
+            <th scope="col">Tempo</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <p class="kc-data-dl">
+      <a class="kc-dl" href="emo-landkarte.json" download="emo-landkarte.json">Landkarte als JSON</a>
+      <a class="kc-dl" href="emo-landkarte.md" download="emo-landkarte.md">Landkarte als Markdown</a>
+      <a class="kc-dl" href="plan.json" download="plan.json">Hörproben-Plan als JSON</a>
+    </p>
+  </section>
+
+  <footer class="kc-foot">
+    <p class="kc-credit">
+      Namensnennung bei jeder Veröffentlichung:
+      <a href="https://huggingface.co/SebastianBodza/Kartoffel-TinyVoca-v0.4" target="_blank" rel="noopener noreferrer">*Kartoffel-TinyVoca von SebastianBodza (CC-BY-4.0)</a>
+    </p>
+    <p>Die Zuordnung der Stimmen beruht auf gemessenen Merkmalen und der Geschlechtsprüfung vom 19.12.2026. Vor dem Einsatz in einem Clip bitte kurz reinhören.</p>
+  </footer>
+</main>
+<script src="kartoffel-chor.js"></script>
+<script>if("serviceWorker" in navigator&&location.protocol!=="file:")navigator.serviceWorker.register("../service-worker.js",{scope:"../"});</script>
+</body>
+</html>

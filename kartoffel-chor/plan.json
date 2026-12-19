@@ -1,0 +1,290 @@
+[
+ {
+  "fam": "Freude",
+  "slug": "freude",
+  "w": "f01",
+  "m": "m16",
+  "speed": 1.05,
+  "satz": "Juhu, die Sonne scheint, und Knolla summt ihr Morgenlied!",
+  "vorher": {
+   "w": "f01",
+   "m": "m02"
+  }
+ },
+ {
+  "fam": "Jubel",
+  "slug": "jubel",
+  "w": "f29",
+  "m": "m15",
+  "speed": 1.08,
+  "satz": "Hurra! Wir haben es geschafft! Der ganze Hain singt mit!",
+  "vorher": {
+   "w": "f29",
+   "m": "m15"
+  }
+ },
+ {
+  "fam": "Ruhe/Frieden",
+  "slug": "ruhe-frieden",
+  "w": "s02",
+  "m": "m32",
+  "speed": 0.9,
+  "satz": "Der Teich liegt still, und leise atmet der Wald.",
+  "vorher": {
+   "w": "s02",
+   "m": "m32"
+  }
+ },
+ {
+  "fam": "Andacht",
+  "slug": "andacht",
+  "w": "f12",
+  "m": "s12",
+  "speed": 0.88,
+  "satz": "Im Abendlicht falten wir die Hände und danken für diesen Tag.",
+  "vorher": {
+   "w": "f05",
+   "m": "s12"
+  }
+ },
+ {
+  "fam": "Zärtlichkeit",
+  "slug": "zaertlichkeit",
+  "w": "f28",
+  "m": "m21",
+  "speed": 0.92,
+  "satz": "Schlaf gut, kleine Knolla, ich bin ganz nah bei dir.",
+  "vorher": {
+   "w": "f28",
+   "m": "s01"
+  }
+ },
+ {
+  "fam": "Trauer",
+  "slug": "trauer",
+  "w": "f27",
+  "m": "s19",
+  "speed": 0.85,
+  "satz": "Das alte Blatt ist gefallen, und ich vermisse es sehr.",
+  "vorher": {
+   "w": "f31",
+   "m": "m21"
+  }
+ },
+ {
+  "fam": "Sehnsucht",
+  "slug": "sehnsucht",
+  "w": "f24",
+  "m": "s08",
+  "speed": 0.9,
+  "satz": "Ach, wie gern wäre ich jetzt dort drüben, hinter den Hügeln.",
+  "vorher": {
+   "w": "f24",
+   "m": "s08"
+  }
+ },
+ {
+  "fam": "Staunen",
+  "slug": "staunen",
+  "w": "s23",
+  "m": "m13",
+  "speed": 0.95,
+  "satz": "Oh, sieh nur! So viele Sterne über dem Hain!",
+  "vorher": {
+   "w": "s23",
+   "m": "m17"
+  }
+ },
+ {
+  "fam": "Neugier",
+  "slug": "neugier",
+  "w": "m03",
+  "m": "m30",
+  "speed": 1.05,
+  "satz": "Was raschelt da unter dem Laub? Ich muss nachsehen!",
+  "vorher": {
+   "w": "f02",
+   "m": "m21"
+  }
+ },
+ {
+  "fam": "Humor/Schalk",
+  "slug": "humor-schalk",
+  "w": "s14",
+  "m": "s10",
+  "speed": 1.08,
+  "satz": "Eine Kartoffel mit Kopfhörern? Na, das ist ja ein Knaller!",
+  "vorher": {
+   "w": "s14",
+   "m": "m17"
+  }
+ },
+ {
+  "fam": "Mut/Triumph",
+  "slug": "mut-triumph",
+  "w": "f03",
+  "m": "m24",
+  "speed": 1,
+  "satz": "Wir fürchten uns nicht. Gemeinsam gehen wir voran!",
+  "vorher": {
+   "w": "f05",
+   "m": "s12"
+  }
+ },
+ {
+  "fam": "Ernst",
+  "slug": "ernst",
+  "w": "s05",
+  "m": "m08",
+  "speed": 0.95,
+  "satz": "Hört genau zu. Diese Regel gilt für alle im Hain.",
+  "vorher": {
+   "w": "s05",
+   "m": "m08"
+  }
+ },
+ {
+  "fam": "Angst/Spannung",
+  "slug": "angst-spannung",
+  "w": "f07",
+  "m": "f11",
+  "speed": 1.1,
+  "satz": "Was war das für ein Geräusch? Da ist doch jemand!",
+  "vorher": {
+   "w": "f07",
+   "m": "m30"
+  }
+ },
+ {
+  "fam": "Zorn",
+  "slug": "zorn",
+  "w": "s13",
+  "m": "m20",
+  "speed": 1.05,
+  "satz": "Nein! Wer hat schon wieder meine Noten zertrampelt?",
+  "vorher": {
+   "w": "s13",
+   "m": "m20"
+  }
+ },
+ {
+  "fam": "Trost",
+  "slug": "trost",
+  "w": "f26",
+  "m": "m14",
+  "speed": 0.9,
+  "satz": "Alles wird gut. Ich bleibe bei dir, bis die Sonne kommt.",
+  "vorher": {
+   "w": "f26",
+   "m": "s12"
+  }
+ },
+ {
+  "fam": "Würde",
+  "slug": "wuerde",
+  "w": "s03",
+  "m": "m29",
+  "speed": 0.92,
+  "satz": "Mit erhobenem Haupt schreiten wir durch das goldene Tor.",
+  "vorher": {
+   "w": "f11",
+   "m": "m29"
+  }
+ },
+ {
+  "fam": "Verspieltheit",
+  "slug": "verspieltheit",
+  "w": "s18",
+  "m": "s04",
+  "speed": 1.1,
+  "satz": "Fang mich doch! Ich hüpfe schneller als du!",
+  "vorher": {
+   "w": "s03",
+   "m": "m15"
+  }
+ },
+ {
+  "fam": "Müdigkeit",
+  "slug": "muedigkeit",
+  "w": "f15",
+  "m": "m09",
+  "speed": 0.82,
+  "satz": "Ach, nur noch fünf Minuten, dann stehe ich auf.",
+  "vorher": {
+   "w": "s02",
+   "m": "m09"
+  }
+ },
+ {
+  "fam": "Erzählen",
+  "slug": "erzaehlen",
+  "w": "f16",
+  "m": "m12",
+  "speed": 1,
+  "satz": "Es war einmal, im Hain der Weisen, eine kleine Kartoffel.",
+  "vorher": {
+   "w": "f02",
+   "m": "m07"
+  }
+ },
+ {
+  "fam": "Nachricht/Sachlichkeit",
+  "slug": "nachricht-sachlichkeit",
+  "w": "f13",
+  "m": "s17",
+  "speed": 1,
+  "satz": "Heute im Hain: zwölf Grad, leichter Wind, kein Regen.",
+  "vorher": {
+   "w": "s05",
+   "m": "m25"
+  }
+ },
+ {
+  "fam": "Geheimnis/Flüstern",
+  "slug": "geheimnis-fluestern",
+  "w": "f19",
+  "m": "s20",
+  "speed": 0.9,
+  "satz": "Leise, leise, ich verrate dir ein Geheimnis, aber nur dir.",
+  "vorher": {
+   "w": "f19",
+   "m": "m30"
+  }
+ },
+ {
+  "fam": "Begeisterung",
+  "slug": "begeisterung",
+  "w": "s22",
+  "m": "m26",
+  "speed": 1.1,
+  "satz": "Das ist großartig! Lasst uns sofort ein neues Lied singen!",
+  "vorher": {
+   "w": "f16",
+   "m": "m07"
+  }
+ },
+ {
+  "fam": "Weisheit",
+  "slug": "weisheit",
+  "w": "f14",
+  "m": "m22",
+  "speed": 0.9,
+  "satz": "Wer langsam wächst, der wurzelt tief.",
+  "vorher": {
+   "w": "f11",
+   "m": "s12"
+  }
+ },
+ {
+  "fam": "Kinderlachen/Unschuld",
+  "slug": "kinderlachen-unschuld",
+  "w": "f30",
+  "m": "s09",
+  "speed": 1.05,
+  "satz": "Hihi, die Pommes kitzeln mich am Bauch!",
+  "vorher": {
+   "w": "s23",
+   "m": "m02"
+  }
+ }
+]
