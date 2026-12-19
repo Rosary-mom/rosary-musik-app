@@ -1,6 +1,6 @@
 {
  "titel": "Der Kartoffel-Chor – EMO-Landkarte",
- "hinweis": "nur gemessen, nicht angehört",
+ "hinweis": "nur gemessen, nicht angehört (Geschlecht nach Messung korrigiert, 19.12.2026)",
  "lizenz": "*Kartoffel-TinyVoca von SebastianBodza (CC-BY-4.0)",
  "quelle_hinweis": "Eigene deutsche Emotionsliste (153 Begriffe in 24 Familien, nicht die interne Liste von Anthropic).",
  "stimmen_aufteilung": {
@@ -8,91 +8,86 @@
   "ausgelassen": [
    "f04"
   ],
-  "weiblich_seite": {
-   "anzahl": 37,
-   "regel": "alle f* plus s* mit Median-F0 >= 165 Hz",
-   "stimmen": [
-    "f01",
-    "f02",
-    "f03",
-    "f05",
-    "f06",
-    "f07",
-    "f11",
-    "f12",
-    "f13",
-    "f14",
-    "f15",
-    "f16",
-    "f18",
-    "f19",
-    "f20",
-    "f21",
-    "f24",
-    "f25",
-    "f26",
-    "f27",
-    "f28",
-    "f29",
-    "f30",
-    "f31",
-    "f32",
-    "s02",
-    "s03",
-    "s05",
-    "s06",
-    "s13",
-    "s14",
-    "s15",
-    "s16",
-    "s18",
-    "s21",
-    "s22",
-    "s23"
-   ]
-  },
-  "maennlich_seite": {
-   "anzahl": 36,
-   "regel": "alle m* plus s* mit Median-F0 < 165 Hz",
-   "stimmen": [
-    "m02",
-    "m03",
-    "m04",
-    "m06",
-    "m07",
-    "m08",
-    "m09",
-    "m10",
-    "m11",
-    "m12",
-    "m13",
-    "m14",
-    "m15",
-    "m16",
-    "m17",
-    "m20",
-    "m21",
-    "m22",
-    "m24",
-    "m25",
-    "m26",
-    "m27",
-    "m29",
-    "m30",
-    "m32",
-    "s01",
-    "s04",
-    "s07",
-    "s08",
-    "s09",
-    "s10",
-    "s11",
-    "s12",
-    "s17",
-    "s19",
-    "s20"
-   ]
-  },
+  "regel": "Median-F0 (pyin 60–400 Hz, 3 Sätze, nur stimmhafte Frames): <145 Hz ♂, >175 Hz ♀, 145–175 Hz unklar (nicht in ♀/♂-Slots). Metadaten der Modellkarte gehen vor (f01, f29 ♀; m07, m10, m22 ♂). Präfix f/m/s ist laut Modellkarte nicht als Geschlecht dokumentiert.",
+  "weiblich": [
+   "f01",
+   "f03",
+   "f07",
+   "f12",
+   "f13",
+   "f14",
+   "f15",
+   "f16",
+   "f19",
+   "f20",
+   "f24",
+   "f25",
+   "f26",
+   "f27",
+   "f28",
+   "f29",
+   "f30",
+   "m03",
+   "s02",
+   "s03",
+   "s05",
+   "s06",
+   "s13",
+   "s14",
+   "s15",
+   "s16",
+   "s18",
+   "s22",
+   "s23"
+  ],
+  "maennlich": [
+   "f11",
+   "m07",
+   "m08",
+   "m09",
+   "m10",
+   "m12",
+   "m13",
+   "m14",
+   "m15",
+   "m16",
+   "m17",
+   "m20",
+   "m21",
+   "m22",
+   "m24",
+   "m26",
+   "m27",
+   "m29",
+   "m30",
+   "m32",
+   "s04",
+   "s07",
+   "s08",
+   "s09",
+   "s10",
+   "s11",
+   "s12",
+   "s17",
+   "s19",
+   "s20"
+  ],
+  "unklar": [
+   "f02",
+   "f05",
+   "f06",
+   "f18",
+   "f21",
+   "f31",
+   "f32",
+   "m02",
+   "m04",
+   "m06",
+   "m11",
+   "m25",
+   "s01",
+   "s21"
+  ],
   "erzaehler_anker": "m07"
  },
  "familien": [
@@ -247,24 +242,36 @@
    "emotion": "Freude",
    "familie": "Freude",
    "weiblich": "f01",
-   "maennlich": "m02",
-   "speed": 1.05
+   "maennlich": "m27",
+   "speed": 1.05,
+   "vorher": {
+    "w": "f01",
+    "m": "m02"
+   }
   },
   {
    "id": 2,
    "emotion": "Fröhlichkeit",
    "familie": "Freude",
-   "weiblich": "f21",
+   "weiblich": "s02",
    "maennlich": "m27",
-   "speed": 1.07
+   "speed": 1.07,
+   "vorher": {
+    "w": "f21",
+    "m": "m27"
+   }
   },
   {
    "id": 3,
    "emotion": "Heiterkeit",
    "familie": "Freude",
    "weiblich": "s22",
-   "maennlich": "m04",
-   "speed": 1.05
+   "maennlich": "m20",
+   "speed": 1.05,
+   "vorher": {
+    "w": "s22",
+    "m": "m04"
+   }
   },
   {
    "id": 4,
@@ -272,7 +279,11 @@
    "familie": "Freude",
    "weiblich": "f24",
    "maennlich": "m26",
-   "speed": 1.07
+   "speed": 1.07,
+   "vorher": {
+    "w": "f24",
+    "m": "m26"
+   }
   },
   {
    "id": 5,
@@ -280,7 +291,11 @@
    "familie": "Freude",
    "weiblich": "f16",
    "maennlich": "m24",
-   "speed": 1.06
+   "speed": 1.06,
+   "vorher": {
+    "w": "f16",
+    "m": "m24"
+   }
   },
   {
    "id": 6,
@@ -288,7 +303,11 @@
    "familie": "Freude",
    "weiblich": "f15",
    "maennlich": "s07",
-   "speed": 1.09
+   "speed": 1.09,
+   "vorher": {
+    "w": "f15",
+    "m": "s07"
+   }
   },
   {
    "id": 7,
@@ -296,7 +315,11 @@
    "familie": "Freude",
    "weiblich": "f30",
    "maennlich": "m20",
-   "speed": 1.08
+   "speed": 1.08,
+   "vorher": {
+    "w": "f30",
+    "m": "m20"
+   }
   },
   {
    "id": 8,
@@ -304,7 +327,11 @@
    "familie": "Jubel",
    "weiblich": "f29",
    "maennlich": "m15",
-   "speed": 1.08
+   "speed": 1.08,
+   "vorher": {
+    "w": "f29",
+    "m": "m15"
+   }
   },
   {
    "id": 9,
@@ -312,15 +339,23 @@
    "familie": "Jubel",
    "weiblich": "s18",
    "maennlich": "s04",
-   "speed": 1.12
+   "speed": 1.12,
+   "vorher": {
+    "w": "s18",
+    "m": "s04"
+   }
   },
   {
    "id": 10,
    "emotion": "Ekstase",
    "familie": "Jubel",
    "weiblich": "s06",
-   "maennlich": "m25",
-   "speed": 1.13
+   "maennlich": "m30",
+   "speed": 1.13,
+   "vorher": {
+    "w": "s06",
+    "m": "m25"
+   }
   },
   {
    "id": 11,
@@ -328,7 +363,11 @@
    "familie": "Jubel",
    "weiblich": "s15",
    "maennlich": "s09",
-   "speed": 1.1
+   "speed": 1.1,
+   "vorher": {
+    "w": "s15",
+    "m": "s09"
+   }
   },
   {
    "id": 12,
@@ -336,15 +375,23 @@
    "familie": "Jubel",
    "weiblich": "f26",
    "maennlich": "s19",
-   "speed": 1.11
+   "speed": 1.11,
+   "vorher": {
+    "w": "f26",
+    "m": "s19"
+   }
   },
   {
    "id": 13,
    "emotion": "Freudentaumel",
    "familie": "Jubel",
    "weiblich": "s03",
-   "maennlich": "m03",
-   "speed": 1.12
+   "maennlich": "f11",
+   "speed": 1.12,
+   "vorher": {
+    "w": "s03",
+    "m": "m03"
+   }
   },
   {
    "id": 14,
@@ -352,23 +399,35 @@
    "familie": "Ruhe/Frieden",
    "weiblich": "s02",
    "maennlich": "m32",
-   "speed": 0.9
+   "speed": 0.9,
+   "vorher": {
+    "w": "s02",
+    "m": "m32"
+   }
   },
   {
    "id": 15,
    "emotion": "Innerer Frieden",
    "familie": "Ruhe/Frieden",
-   "weiblich": "s21",
+   "weiblich": "f19",
    "maennlich": "m08",
-   "speed": 0.88
+   "speed": 0.88,
+   "vorher": {
+    "w": "s21",
+    "m": "m08"
+   }
   },
   {
    "id": 16,
    "emotion": "Gelassenheit",
    "familie": "Ruhe/Frieden",
    "weiblich": "f20",
-   "maennlich": "s01",
-   "speed": 0.9
+   "maennlich": "m10",
+   "speed": 0.9,
+   "vorher": {
+    "w": "f20",
+    "m": "s01"
+   }
   },
   {
    "id": 17,
@@ -376,7 +435,11 @@
    "familie": "Ruhe/Frieden",
    "weiblich": "s16",
    "maennlich": "m12",
-   "speed": 0.91
+   "speed": 0.91,
+   "vorher": {
+    "w": "s16",
+    "m": "m12"
+   }
   },
   {
    "id": 18,
@@ -384,15 +447,23 @@
    "familie": "Ruhe/Frieden",
    "weiblich": "s05",
    "maennlich": "s11",
-   "speed": 0.89
+   "speed": 0.89,
+   "vorher": {
+    "w": "s05",
+    "m": "s11"
+   }
   },
   {
    "id": 19,
    "emotion": "Stille",
    "familie": "Ruhe/Frieden",
-   "weiblich": "f02",
+   "weiblich": "m03",
    "maennlich": "m14",
-   "speed": 0.86
+   "speed": 0.86,
+   "vorher": {
+    "w": "f02",
+    "m": "m14"
+   }
   },
   {
    "id": 20,
@@ -400,39 +471,59 @@
    "familie": "Ruhe/Frieden",
    "weiblich": "f14",
    "maennlich": "m13",
-   "speed": 0.88
+   "speed": 0.88,
+   "vorher": {
+    "w": "f14",
+    "m": "m13"
+   }
   },
   {
    "id": 21,
    "emotion": "Andacht",
    "familie": "Andacht",
-   "weiblich": "f05",
+   "weiblich": "f12",
    "maennlich": "s12",
-   "speed": 0.88
+   "speed": 0.88,
+   "vorher": {
+    "w": "f05",
+    "m": "s12"
+   }
   },
   {
    "id": 22,
    "emotion": "Ehrfurcht",
    "familie": "Andacht",
-   "weiblich": "f11",
+   "weiblich": "f25",
    "maennlich": "m32",
-   "speed": 0.86
+   "speed": 0.86,
+   "vorher": {
+    "w": "f11",
+    "m": "m32"
+   }
   },
   {
    "id": 23,
    "emotion": "Frömmigkeit",
    "familie": "Andacht",
-   "weiblich": "f18",
+   "weiblich": "f03",
    "maennlich": "s20",
-   "speed": 0.87
+   "speed": 0.87,
+   "vorher": {
+    "w": "f18",
+    "m": "s20"
+   }
   },
   {
    "id": 24,
    "emotion": "Hingabe",
    "familie": "Andacht",
-   "weiblich": "f32",
+   "weiblich": "s13",
    "maennlich": "m08",
-   "speed": 0.88
+   "speed": 0.88,
+   "vorher": {
+    "w": "f32",
+    "m": "m08"
+   }
   },
   {
    "id": 25,
@@ -440,7 +531,11 @@
    "familie": "Andacht",
    "weiblich": "f03",
    "maennlich": "m29",
-   "speed": 0.9
+   "speed": 0.9,
+   "vorher": {
+    "w": "f03",
+    "m": "m29"
+   }
   },
   {
    "id": 26,
@@ -448,31 +543,47 @@
    "familie": "Andacht",
    "weiblich": "f12",
    "maennlich": "m09",
-   "speed": 0.86
+   "speed": 0.86,
+   "vorher": {
+    "w": "f12",
+    "m": "m09"
+   }
   },
   {
    "id": 27,
    "emotion": "Zärtlichkeit",
    "familie": "Zärtlichkeit",
    "weiblich": "f28",
-   "maennlich": "s01",
-   "speed": 0.92
+   "maennlich": "m21",
+   "speed": 0.92,
+   "vorher": {
+    "w": "f28",
+    "m": "s01"
+   }
   },
   {
    "id": 28,
    "emotion": "Liebe",
    "familie": "Zärtlichkeit",
    "weiblich": "s02",
-   "maennlich": "m11",
-   "speed": 0.92
+   "maennlich": "m17",
+   "speed": 0.92,
+   "vorher": {
+    "w": "s02",
+    "m": "m11"
+   }
   },
   {
    "id": 29,
    "emotion": "Geborgenheit",
    "familie": "Zärtlichkeit",
    "weiblich": "s16",
-   "maennlich": "m02",
-   "speed": 0.9
+   "maennlich": "s10",
+   "speed": 0.9,
+   "vorher": {
+    "w": "s16",
+    "m": "m02"
+   }
   },
   {
    "id": 30,
@@ -480,39 +591,59 @@
    "familie": "Zärtlichkeit",
    "weiblich": "f14",
    "maennlich": "m10",
-   "speed": 0.93
+   "speed": 0.93,
+   "vorher": {
+    "w": "f14",
+    "m": "m10"
+   }
   },
   {
    "id": 31,
    "emotion": "Sanftmut",
    "familie": "Zärtlichkeit",
-   "weiblich": "s21",
+   "weiblich": "f07",
    "maennlich": "m16",
-   "speed": 0.9
+   "speed": 0.9,
+   "vorher": {
+    "w": "s21",
+    "m": "m16"
+   }
   },
   {
    "id": 32,
    "emotion": "Wärme",
    "familie": "Zärtlichkeit",
-   "weiblich": "f21",
+   "weiblich": "s14",
    "maennlich": "s07",
-   "speed": 0.92
+   "speed": 0.92,
+   "vorher": {
+    "w": "f21",
+    "m": "s07"
+   }
   },
   {
    "id": 33,
    "emotion": "Fürsorge",
    "familie": "Zärtlichkeit",
    "weiblich": "s15",
-   "maennlich": "m06",
-   "speed": 0.93
+   "maennlich": "s17",
+   "speed": 0.93,
+   "vorher": {
+    "w": "s15",
+    "m": "m06"
+   }
   },
   {
    "id": 34,
    "emotion": "Trauer",
    "familie": "Trauer",
-   "weiblich": "f31",
+   "weiblich": "f27",
    "maennlich": "m21",
-   "speed": 0.85
+   "speed": 0.85,
+   "vorher": {
+    "w": "f31",
+    "m": "m21"
+   }
   },
   {
    "id": 35,
@@ -520,15 +651,23 @@
    "familie": "Trauer",
    "weiblich": "f20",
    "maennlich": "s19",
-   "speed": 0.84
+   "speed": 0.84,
+   "vorher": {
+    "w": "f20",
+    "m": "s19"
+   }
   },
   {
    "id": 36,
    "emotion": "Schwermut",
    "familie": "Trauer",
-   "weiblich": "f06",
+   "weiblich": "f13",
    "maennlich": "m12",
-   "speed": 0.82
+   "speed": 0.82,
+   "vorher": {
+    "w": "f06",
+    "m": "m12"
+   }
   },
   {
    "id": 37,
@@ -536,7 +675,11 @@
    "familie": "Trauer",
    "weiblich": "f25",
    "maennlich": "s11",
-   "speed": 0.83
+   "speed": 0.83,
+   "vorher": {
+    "w": "f25",
+    "m": "s11"
+   }
   },
   {
    "id": 38,
@@ -544,7 +687,11 @@
    "familie": "Trauer",
    "weiblich": "s13",
    "maennlich": "m14",
-   "speed": 0.82
+   "speed": 0.82,
+   "vorher": {
+    "w": "s13",
+    "m": "m14"
+   }
   },
   {
    "id": 39,
@@ -552,7 +699,11 @@
    "familie": "Trauer",
    "weiblich": "f07",
    "maennlich": "m09",
-   "speed": 0.85
+   "speed": 0.85,
+   "vorher": {
+    "w": "f07",
+    "m": "m09"
+   }
   },
   {
    "id": 40,
@@ -560,7 +711,11 @@
    "familie": "Trauer",
    "weiblich": "s05",
    "maennlich": "m13",
-   "speed": 0.83
+   "speed": 0.83,
+   "vorher": {
+    "w": "s05",
+    "m": "m13"
+   }
   },
   {
    "id": 41,
@@ -568,7 +723,11 @@
    "familie": "Sehnsucht",
    "weiblich": "f24",
    "maennlich": "s08",
-   "speed": 0.9
+   "speed": 0.9,
+   "vorher": {
+    "w": "f24",
+    "m": "s08"
+   }
   },
   {
    "id": 42,
@@ -576,7 +735,11 @@
    "familie": "Sehnsucht",
    "weiblich": "f26",
    "maennlich": "m26",
-   "speed": 0.88
+   "speed": 0.88,
+   "vorher": {
+    "w": "f26",
+    "m": "m26"
+   }
   },
   {
    "id": 43,
@@ -584,15 +747,23 @@
    "familie": "Sehnsucht",
    "weiblich": "f15",
    "maennlich": "s10",
-   "speed": 0.91
+   "speed": 0.91,
+   "vorher": {
+    "w": "f15",
+    "m": "s10"
+   }
   },
   {
    "id": 44,
    "emotion": "Nostalgie",
    "familie": "Sehnsucht",
-   "weiblich": "f18",
+   "weiblich": "f19",
    "maennlich": "m27",
-   "speed": 0.89
+   "speed": 0.89,
+   "vorher": {
+    "w": "f18",
+    "m": "m27"
+   }
   },
   {
    "id": 45,
@@ -600,15 +771,23 @@
    "familie": "Sehnsucht",
    "weiblich": "f01",
    "maennlich": "m22",
-   "speed": 0.88
+   "speed": 0.88,
+   "vorher": {
+    "w": "f01",
+    "m": "m22"
+   }
   },
   {
    "id": 46,
    "emotion": "Verlangen",
    "familie": "Sehnsucht",
    "weiblich": "f13",
-   "maennlich": "m04",
-   "speed": 0.92
+   "maennlich": "m30",
+   "speed": 0.92,
+   "vorher": {
+    "w": "f13",
+    "m": "m04"
+   }
   },
   {
    "id": 47,
@@ -616,7 +795,11 @@
    "familie": "Sehnsucht",
    "weiblich": "f29",
    "maennlich": "s08",
-   "speed": 0.87
+   "speed": 0.87,
+   "vorher": {
+    "w": "f29",
+    "m": "s08"
+   }
   },
   {
    "id": 48,
@@ -624,7 +807,11 @@
    "familie": "Staunen",
    "weiblich": "s23",
    "maennlich": "m17",
-   "speed": 0.95
+   "speed": 0.95,
+   "vorher": {
+    "w": "s23",
+    "m": "m17"
+   }
   },
   {
    "id": 49,
@@ -632,7 +819,11 @@
    "familie": "Staunen",
    "weiblich": "f19",
    "maennlich": "m07",
-   "speed": 0.96
+   "speed": 0.96,
+   "vorher": {
+    "w": "f19",
+    "m": "m07"
+   }
   },
   {
    "id": 50,
@@ -640,7 +831,11 @@
    "familie": "Staunen",
    "weiblich": "s18",
    "maennlich": "m24",
-   "speed": 0.97
+   "speed": 0.97,
+   "vorher": {
+    "w": "s18",
+    "m": "m24"
+   }
   },
   {
    "id": 51,
@@ -648,15 +843,23 @@
    "familie": "Staunen",
    "weiblich": "s03",
    "maennlich": "s17",
-   "speed": 1
+   "speed": 1,
+   "vorher": {
+    "w": "s03",
+    "m": "s17"
+   }
   },
   {
    "id": 52,
    "emotion": "Erstaunen",
    "familie": "Staunen",
    "weiblich": "f30",
-   "maennlich": "m02",
-   "speed": 0.97
+   "maennlich": "s09",
+   "speed": 0.97,
+   "vorher": {
+    "w": "f30",
+    "m": "m02"
+   }
   },
   {
    "id": 53,
@@ -664,15 +867,23 @@
    "familie": "Staunen",
    "weiblich": "f16",
    "maennlich": "s04",
-   "speed": 0.94
+   "speed": 0.94,
+   "vorher": {
+    "w": "f16",
+    "m": "s04"
+   }
   },
   {
    "id": 54,
    "emotion": "Neugier",
    "familie": "Neugier",
-   "weiblich": "f02",
+   "weiblich": "m03",
    "maennlich": "m21",
-   "speed": 1.05
+   "speed": 1.05,
+   "vorher": {
+    "w": "f02",
+    "m": "m21"
+   }
   },
   {
    "id": 55,
@@ -680,31 +891,47 @@
    "familie": "Neugier",
    "weiblich": "f27",
    "maennlich": "m30",
-   "speed": 1.06
+   "speed": 1.06,
+   "vorher": {
+    "w": "f27",
+    "m": "m30"
+   }
   },
   {
    "id": 56,
    "emotion": "Interesse",
    "familie": "Neugier",
    "weiblich": "f12",
-   "maennlich": "m04",
-   "speed": 1.04
+   "maennlich": "f11",
+   "speed": 1.04,
+   "vorher": {
+    "w": "f12",
+    "m": "m04"
+   }
   },
   {
    "id": 57,
    "emotion": "Entdeckerlust",
    "familie": "Neugier",
-   "weiblich": "f31",
+   "weiblich": "s06",
    "maennlich": "m20",
-   "speed": 1.08
+   "speed": 1.08,
+   "vorher": {
+    "w": "f31",
+    "m": "m20"
+   }
   },
   {
    "id": 58,
    "emotion": "Gespanntheit",
    "familie": "Neugier",
-   "weiblich": "f06",
-   "maennlich": "m25",
-   "speed": 1.07
+   "weiblich": "s14",
+   "maennlich": "s12",
+   "speed": 1.07,
+   "vorher": {
+    "w": "f06",
+    "m": "m25"
+   }
   },
   {
    "id": 59,
@@ -712,7 +939,11 @@
    "familie": "Neugier",
    "weiblich": "f24",
    "maennlich": "m29",
-   "speed": 1.05
+   "speed": 1.05,
+   "vorher": {
+    "w": "f24",
+    "m": "m29"
+   }
   },
   {
    "id": 60,
@@ -720,7 +951,11 @@
    "familie": "Humor/Schalk",
    "weiblich": "s14",
    "maennlich": "m17",
-   "speed": 1.08
+   "speed": 1.08,
+   "vorher": {
+    "w": "s14",
+    "m": "m17"
+   }
   },
   {
    "id": 61,
@@ -728,7 +963,11 @@
    "familie": "Humor/Schalk",
    "weiblich": "s06",
    "maennlich": "s10",
-   "speed": 1.1
+   "speed": 1.1,
+   "vorher": {
+    "w": "s06",
+    "m": "s10"
+   }
   },
   {
    "id": 62,
@@ -736,15 +975,23 @@
    "familie": "Humor/Schalk",
    "weiblich": "s13",
    "maennlich": "m26",
-   "speed": 1.11
+   "speed": 1.11,
+   "vorher": {
+    "w": "s13",
+    "m": "m26"
+   }
   },
   {
    "id": 63,
    "emotion": "Schelmerei",
    "familie": "Humor/Schalk",
-   "weiblich": "f21",
+   "weiblich": "f28",
    "maennlich": "s20",
-   "speed": 1.1
+   "speed": 1.1,
+   "vorher": {
+    "w": "f21",
+    "m": "s20"
+   }
   },
   {
    "id": 64,
@@ -752,15 +999,23 @@
    "familie": "Humor/Schalk",
    "weiblich": "s22",
    "maennlich": "s09",
-   "speed": 1.08
+   "speed": 1.08,
+   "vorher": {
+    "w": "s22",
+    "m": "s09"
+   }
   },
   {
    "id": 65,
    "emotion": "Ironie",
    "familie": "Humor/Schalk",
-   "weiblich": "f02",
+   "weiblich": "f26",
    "maennlich": "m10",
-   "speed": 1.05
+   "speed": 1.05,
+   "vorher": {
+    "w": "f02",
+    "m": "m10"
+   }
   },
   {
    "id": 66,
@@ -768,15 +1023,23 @@
    "familie": "Humor/Schalk",
    "weiblich": "f27",
    "maennlich": "m22",
-   "speed": 1.09
+   "speed": 1.09,
+   "vorher": {
+    "w": "f27",
+    "m": "m22"
+   }
   },
   {
    "id": 67,
    "emotion": "Mut",
    "familie": "Mut/Triumph",
-   "weiblich": "f05",
+   "weiblich": "m03",
    "maennlich": "s12",
-   "speed": 1
+   "speed": 1,
+   "vorher": {
+    "w": "f05",
+    "m": "s12"
+   }
   },
   {
    "id": 68,
@@ -784,23 +1047,35 @@
    "familie": "Mut/Triumph",
    "weiblich": "f03",
    "maennlich": "m24",
-   "speed": 1
+   "speed": 1,
+   "vorher": {
+    "w": "f03",
+    "m": "m24"
+   }
   },
   {
    "id": 69,
    "emotion": "Entschlossenheit",
    "familie": "Mut/Triumph",
-   "weiblich": "f32",
-   "maennlich": "m03",
-   "speed": 1.02
+   "weiblich": "f15",
+   "maennlich": "m16",
+   "speed": 1.02,
+   "vorher": {
+    "w": "f32",
+    "m": "m03"
+   }
   },
   {
    "id": 70,
    "emotion": "Zuversicht",
    "familie": "Mut/Triumph",
-   "weiblich": "f11",
-   "maennlich": "m06",
-   "speed": 1.01
+   "weiblich": "f29",
+   "maennlich": "m15",
+   "speed": 1.01,
+   "vorher": {
+    "w": "f11",
+    "m": "m06"
+   }
   },
   {
    "id": 71,
@@ -808,7 +1083,11 @@
    "familie": "Mut/Triumph",
    "weiblich": "f29",
    "maennlich": "s04",
-   "speed": 0.98
+   "speed": 0.98,
+   "vorher": {
+    "w": "f29",
+    "m": "s04"
+   }
   },
   {
    "id": 72,
@@ -816,7 +1095,11 @@
    "familie": "Mut/Triumph",
    "weiblich": "f15",
    "maennlich": "m27",
-   "speed": 1.02
+   "speed": 1.02,
+   "vorher": {
+    "w": "f15",
+    "m": "m27"
+   }
   },
   {
    "id": 73,
@@ -824,7 +1107,11 @@
    "familie": "Mut/Triumph",
    "weiblich": "f01",
    "maennlich": "s09",
-   "speed": 1.04
+   "speed": 1.04,
+   "vorher": {
+    "w": "f01",
+    "m": "s09"
+   }
   },
   {
    "id": 74,
@@ -832,7 +1119,11 @@
    "familie": "Ernst",
    "weiblich": "s05",
    "maennlich": "m08",
-   "speed": 0.95
+   "speed": 0.95,
+   "vorher": {
+    "w": "s05",
+    "m": "m08"
+   }
   },
   {
    "id": 75,
@@ -840,15 +1131,23 @@
    "familie": "Ernst",
    "weiblich": "s06",
    "maennlich": "s07",
-   "speed": 0.96
+   "speed": 0.96,
+   "vorher": {
+    "w": "s06",
+    "m": "s07"
+   }
   },
   {
    "id": 76,
    "emotion": "Nachdruck",
    "familie": "Ernst",
-   "weiblich": "s21",
+   "weiblich": "s16",
    "maennlich": "s11",
-   "speed": 0.95
+   "speed": 0.95,
+   "vorher": {
+    "w": "s21",
+    "m": "s11"
+   }
   },
   {
    "id": 77,
@@ -856,15 +1155,23 @@
    "familie": "Ernst",
    "weiblich": "s02",
    "maennlich": "m32",
-   "speed": 0.97
+   "speed": 0.97,
+   "vorher": {
+    "w": "s02",
+    "m": "m32"
+   }
   },
   {
    "id": 78,
    "emotion": "Verantwortung",
    "familie": "Ernst",
    "weiblich": "f12",
-   "maennlich": "m11",
-   "speed": 0.94
+   "maennlich": "s19",
+   "speed": 0.94,
+   "vorher": {
+    "w": "f12",
+    "m": "m11"
+   }
   },
   {
    "id": 79,
@@ -872,7 +1179,11 @@
    "familie": "Ernst",
    "weiblich": "f28",
    "maennlich": "m12",
-   "speed": 0.94
+   "speed": 0.94,
+   "vorher": {
+    "w": "f28",
+    "m": "m12"
+   }
   },
   {
    "id": 80,
@@ -880,15 +1191,23 @@
    "familie": "Angst/Spannung",
    "weiblich": "f07",
    "maennlich": "m30",
-   "speed": 1.1
+   "speed": 1.1,
+   "vorher": {
+    "w": "f07",
+    "m": "m30"
+   }
   },
   {
    "id": 81,
    "emotion": "Furcht",
    "familie": "Angst/Spannung",
    "weiblich": "s23",
-   "maennlich": "s01",
-   "speed": 1.08
+   "maennlich": "m07",
+   "speed": 1.08,
+   "vorher": {
+    "w": "s23",
+    "m": "s01"
+   }
   },
   {
    "id": 82,
@@ -896,31 +1215,47 @@
    "familie": "Angst/Spannung",
    "weiblich": "f30",
    "maennlich": "m21",
-   "speed": 1.18
+   "speed": 1.18,
+   "vorher": {
+    "w": "f30",
+    "m": "m21"
+   }
   },
   {
    "id": 83,
    "emotion": "Nervosität",
    "familie": "Angst/Spannung",
-   "weiblich": "f31",
-   "maennlich": "m11",
-   "speed": 1.14
+   "weiblich": "f25",
+   "maennlich": "f11",
+   "speed": 1.14,
+   "vorher": {
+    "w": "f31",
+    "m": "m11"
+   }
   },
   {
    "id": 84,
    "emotion": "Unruhe",
    "familie": "Angst/Spannung",
    "weiblich": "s14",
-   "maennlich": "m04",
-   "speed": 1.12
+   "maennlich": "m13",
+   "speed": 1.12,
+   "vorher": {
+    "w": "s14",
+    "m": "m04"
+   }
   },
   {
    "id": 85,
    "emotion": "Beklemmung",
    "familie": "Angst/Spannung",
-   "weiblich": "f06",
+   "weiblich": "f20",
    "maennlich": "m16",
-   "speed": 1.06
+   "speed": 1.06,
+   "vorher": {
+    "w": "f06",
+    "m": "m16"
+   }
   },
   {
    "id": 86,
@@ -928,7 +1263,11 @@
    "familie": "Angst/Spannung",
    "weiblich": "f07",
    "maennlich": "s19",
-   "speed": 1.16
+   "speed": 1.16,
+   "vorher": {
+    "w": "f07",
+    "m": "s19"
+   }
   },
   {
    "id": 87,
@@ -936,15 +1275,23 @@
    "familie": "Zorn",
    "weiblich": "s13",
    "maennlich": "m20",
-   "speed": 1.05
+   "speed": 1.05,
+   "vorher": {
+    "w": "s13",
+    "m": "m20"
+   }
   },
   {
    "id": 88,
    "emotion": "Wut",
    "familie": "Zorn",
    "weiblich": "f19",
-   "maennlich": "m25",
-   "speed": 1.09
+   "maennlich": "m09",
+   "speed": 1.09,
+   "vorher": {
+    "w": "f19",
+    "m": "m25"
+   }
   },
   {
    "id": 89,
@@ -952,7 +1299,11 @@
    "familie": "Zorn",
    "weiblich": "f16",
    "maennlich": "m22",
-   "speed": 1.06
+   "speed": 1.06,
+   "vorher": {
+    "w": "f16",
+    "m": "m22"
+   }
   },
   {
    "id": 90,
@@ -960,15 +1311,23 @@
    "familie": "Zorn",
    "weiblich": "f13",
    "maennlich": "m07",
-   "speed": 1.08
+   "speed": 1.08,
+   "vorher": {
+    "w": "f13",
+    "m": "m07"
+   }
   },
   {
    "id": 91,
    "emotion": "Groll",
    "familie": "Zorn",
-   "weiblich": "f18",
+   "weiblich": "f14",
    "maennlich": "m24",
-   "speed": 1
+   "speed": 1,
+   "vorher": {
+    "w": "f18",
+    "m": "m24"
+   }
   },
   {
    "id": 92,
@@ -976,7 +1335,11 @@
    "familie": "Zorn",
    "weiblich": "f03",
    "maennlich": "m20",
-   "speed": 1.1
+   "speed": 1.1,
+   "vorher": {
+    "w": "f03",
+    "m": "m20"
+   }
   },
   {
    "id": 93,
@@ -984,7 +1347,11 @@
    "familie": "Zorn",
    "weiblich": "s22",
    "maennlich": "m13",
-   "speed": 1.07
+   "speed": 1.07,
+   "vorher": {
+    "w": "s22",
+    "m": "m13"
+   }
   },
   {
    "id": 94,
@@ -992,7 +1359,11 @@
    "familie": "Trost",
    "weiblich": "f26",
    "maennlich": "s12",
-   "speed": 0.9
+   "speed": 0.9,
+   "vorher": {
+    "w": "f26",
+    "m": "s12"
+   }
   },
   {
    "id": 95,
@@ -1000,23 +1371,35 @@
    "familie": "Trost",
    "weiblich": "f20",
    "maennlich": "m14",
-   "speed": 0.89
+   "speed": 0.89,
+   "vorher": {
+    "w": "f20",
+    "m": "m14"
+   }
   },
   {
    "id": 96,
    "emotion": "Ermutigung",
    "familie": "Trost",
-   "weiblich": "f05",
-   "maennlich": "m03",
-   "speed": 0.93
+   "weiblich": "s15",
+   "maennlich": "s17",
+   "speed": 0.93,
+   "vorher": {
+    "w": "f05",
+    "m": "m03"
+   }
   },
   {
    "id": 97,
    "emotion": "Verständnis",
    "familie": "Trost",
    "weiblich": "f14",
-   "maennlich": "m06",
-   "speed": 0.9
+   "maennlich": "m15",
+   "speed": 0.9,
+   "vorher": {
+    "w": "f14",
+    "m": "m06"
+   }
   },
   {
    "id": 98,
@@ -1024,15 +1407,23 @@
    "familie": "Trost",
    "weiblich": "f25",
    "maennlich": "m32",
-   "speed": 0.92
+   "speed": 0.92,
+   "vorher": {
+    "w": "f25",
+    "m": "m32"
+   }
   },
   {
    "id": 99,
    "emotion": "Güte",
    "familie": "Trost",
-   "weiblich": "f32",
-   "maennlich": "m02",
-   "speed": 0.89
+   "weiblich": "s18",
+   "maennlich": "m29",
+   "speed": 0.89,
+   "vorher": {
+    "w": "f32",
+    "m": "m02"
+   }
   },
   {
    "id": 100,
@@ -1040,15 +1431,23 @@
    "familie": "Trost",
    "weiblich": "s15",
    "maennlich": "s09",
-   "speed": 0.88
+   "speed": 0.88,
+   "vorher": {
+    "w": "s15",
+    "m": "s09"
+   }
   },
   {
    "id": 101,
    "emotion": "Würde",
    "familie": "Würde",
-   "weiblich": "f11",
+   "weiblich": "s03",
    "maennlich": "m29",
-   "speed": 0.92
+   "speed": 0.92,
+   "vorher": {
+    "w": "f11",
+    "m": "m29"
+   }
   },
   {
    "id": 102,
@@ -1056,15 +1455,23 @@
    "familie": "Würde",
    "weiblich": "s16",
    "maennlich": "m08",
-   "speed": 0.9
+   "speed": 0.9,
+   "vorher": {
+    "w": "s16",
+    "m": "m08"
+   }
   },
   {
    "id": 103,
    "emotion": "Feierlichkeit",
    "familie": "Würde",
-   "weiblich": "s21",
+   "weiblich": "f24",
    "maennlich": "s20",
-   "speed": 0.89
+   "speed": 0.89,
+   "vorher": {
+    "w": "s21",
+    "m": "s20"
+   }
   },
   {
    "id": 104,
@@ -1072,23 +1479,35 @@
    "familie": "Würde",
    "weiblich": "f29",
    "maennlich": "m27",
-   "speed": 0.9
+   "speed": 0.9,
+   "vorher": {
+    "w": "f29",
+    "m": "m27"
+   }
   },
   {
    "id": 105,
    "emotion": "Autorität",
    "familie": "Würde",
-   "weiblich": "f05",
+   "weiblich": "m03",
    "maennlich": "s11",
-   "speed": 0.93
+   "speed": 0.93,
+   "vorher": {
+    "w": "f05",
+    "m": "s11"
+   }
   },
   {
    "id": 106,
    "emotion": "Gravität",
    "familie": "Würde",
-   "weiblich": "f21",
+   "weiblich": "s05",
    "maennlich": "m14",
-   "speed": 0.89
+   "speed": 0.89,
+   "vorher": {
+    "w": "f21",
+    "m": "m14"
+   }
   },
   {
    "id": 107,
@@ -1096,7 +1515,11 @@
    "familie": "Verspieltheit",
    "weiblich": "s03",
    "maennlich": "m15",
-   "speed": 1.1
+   "speed": 1.1,
+   "vorher": {
+    "w": "s03",
+    "m": "m15"
+   }
   },
   {
    "id": 108,
@@ -1104,7 +1527,11 @@
    "familie": "Verspieltheit",
    "weiblich": "s23",
    "maennlich": "m15",
-   "speed": 1.14
+   "speed": 1.14,
+   "vorher": {
+    "w": "s23",
+    "m": "m15"
+   }
   },
   {
    "id": 109,
@@ -1112,7 +1539,11 @@
    "familie": "Verspieltheit",
    "weiblich": "f27",
    "maennlich": "m10",
-   "speed": 1.13
+   "speed": 1.13,
+   "vorher": {
+    "w": "f27",
+    "m": "m10"
+   }
   },
   {
    "id": 110,
@@ -1120,7 +1551,11 @@
    "familie": "Verspieltheit",
    "weiblich": "f28",
    "maennlich": "m26",
-   "speed": 1.1
+   "speed": 1.1,
+   "vorher": {
+    "w": "f28",
+    "m": "m26"
+   }
   },
   {
    "id": 111,
@@ -1128,15 +1563,23 @@
    "familie": "Verspieltheit",
    "weiblich": "f01",
    "maennlich": "s07",
-   "speed": 1.14
+   "speed": 1.14,
+   "vorher": {
+    "w": "f01",
+    "m": "s07"
+   }
   },
   {
    "id": 112,
    "emotion": "Ausgelassenheit",
    "familie": "Verspieltheit",
    "weiblich": "s18",
-   "maennlich": "s01",
-   "speed": 1.13
+   "maennlich": "s08",
+   "speed": 1.13,
+   "vorher": {
+    "w": "s18",
+    "m": "s01"
+   }
   },
   {
    "id": 113,
@@ -1144,7 +1587,11 @@
    "familie": "Müdigkeit",
    "weiblich": "s02",
    "maennlich": "m09",
-   "speed": 0.82
+   "speed": 0.82,
+   "vorher": {
+    "w": "s02",
+    "m": "m09"
+   }
   },
   {
    "id": 114,
@@ -1152,7 +1599,11 @@
    "familie": "Müdigkeit",
    "weiblich": "s16",
    "maennlich": "m16",
-   "speed": 0.8
+   "speed": 0.8,
+   "vorher": {
+    "w": "s16",
+    "m": "m16"
+   }
   },
   {
    "id": 115,
@@ -1160,7 +1611,11 @@
    "familie": "Müdigkeit",
    "weiblich": "f20",
    "maennlich": "s19",
-   "speed": 0.79
+   "speed": 0.79,
+   "vorher": {
+    "w": "f20",
+    "m": "s19"
+   }
   },
   {
    "id": 116,
@@ -1168,7 +1623,11 @@
    "familie": "Müdigkeit",
    "weiblich": "f14",
    "maennlich": "m13",
-   "speed": 0.81
+   "speed": 0.81,
+   "vorher": {
+    "w": "f14",
+    "m": "m13"
+   }
   },
   {
    "id": 117,
@@ -1176,7 +1635,11 @@
    "familie": "Müdigkeit",
    "weiblich": "s15",
    "maennlich": "m09",
-   "speed": 0.8
+   "speed": 0.8,
+   "vorher": {
+    "w": "s15",
+    "m": "m09"
+   }
   },
   {
    "id": 118,
@@ -1184,15 +1647,23 @@
    "familie": "Müdigkeit",
    "weiblich": "f24",
    "maennlich": "m16",
-   "speed": 0.84
+   "speed": 0.84,
+   "vorher": {
+    "w": "f24",
+    "m": "m16"
+   }
   },
   {
    "id": 119,
    "emotion": "Erzählfreude",
    "familie": "Erzählen",
-   "weiblich": "f02",
+   "weiblich": "f16",
    "maennlich": "m07",
-   "speed": 1
+   "speed": 1,
+   "vorher": {
+    "w": "f02",
+    "m": "m07"
+   }
   },
   {
    "id": 120,
@@ -1200,7 +1671,11 @@
    "familie": "Erzählen",
    "weiblich": "f15",
    "maennlich": "s10",
-   "speed": 0.96
+   "speed": 0.96,
+   "vorher": {
+    "w": "f15",
+    "m": "s10"
+   }
   },
   {
    "id": 121,
@@ -1208,15 +1683,23 @@
    "familie": "Erzählen",
    "weiblich": "f12",
    "maennlich": "m17",
-   "speed": 1.03
+   "speed": 1.03,
+   "vorher": {
+    "w": "f12",
+    "m": "m17"
+   }
   },
   {
    "id": 122,
    "emotion": "Rückblick",
    "familie": "Erzählen",
-   "weiblich": "f18",
+   "weiblich": "f30",
    "maennlich": "m12",
-   "speed": 0.97
+   "speed": 0.97,
+   "vorher": {
+    "w": "f18",
+    "m": "m12"
+   }
   },
   {
    "id": 123,
@@ -1224,7 +1707,11 @@
    "familie": "Erzählen",
    "weiblich": "f26",
    "maennlich": "s08",
-   "speed": 1.02
+   "speed": 1.02,
+   "vorher": {
+    "w": "f26",
+    "m": "s08"
+   }
   },
   {
    "id": 124,
@@ -1232,39 +1719,59 @@
    "familie": "Erzählen",
    "weiblich": "s06",
    "maennlich": "s04",
-   "speed": 0.99
+   "speed": 0.99,
+   "vorher": {
+    "w": "s06",
+    "m": "s04"
+   }
   },
   {
    "id": 125,
    "emotion": "Sachlichkeit",
    "familie": "Nachricht/Sachlichkeit",
    "weiblich": "s05",
-   "maennlich": "m25",
-   "speed": 1
+   "maennlich": "f11",
+   "speed": 1,
+   "vorher": {
+    "w": "s05",
+    "m": "m25"
+   }
   },
   {
    "id": 126,
    "emotion": "Nüchternheit",
    "familie": "Nachricht/Sachlichkeit",
-   "weiblich": "f31",
+   "weiblich": "f13",
    "maennlich": "m21",
-   "speed": 1
+   "speed": 1,
+   "vorher": {
+    "w": "f31",
+    "m": "m21"
+   }
   },
   {
    "id": 127,
    "emotion": "Klarheit",
    "familie": "Nachricht/Sachlichkeit",
-   "weiblich": "f06",
+   "weiblich": "s22",
    "maennlich": "m27",
-   "speed": 1.01
+   "speed": 1.01,
+   "vorher": {
+    "w": "f06",
+    "m": "m27"
+   }
   },
   {
    "id": 128,
    "emotion": "Objektivität",
    "familie": "Nachricht/Sachlichkeit",
    "weiblich": "s13",
-   "maennlich": "m11",
-   "speed": 1
+   "maennlich": "s17",
+   "speed": 1,
+   "vorher": {
+    "w": "s13",
+    "m": "m11"
+   }
   },
   {
    "id": 129,
@@ -1272,7 +1779,11 @@
    "familie": "Nachricht/Sachlichkeit",
    "weiblich": "f30",
    "maennlich": "s07",
-   "speed": 1.02
+   "speed": 1.02,
+   "vorher": {
+    "w": "f30",
+    "m": "s07"
+   }
   },
   {
    "id": 130,
@@ -1280,7 +1791,11 @@
    "familie": "Geheimnis/Flüstern",
    "weiblich": "f19",
    "maennlich": "m30",
-   "speed": 0.9
+   "speed": 0.9,
+   "vorher": {
+    "w": "f19",
+    "m": "m30"
+   }
   },
   {
    "id": 131,
@@ -1288,7 +1803,11 @@
    "familie": "Geheimnis/Flüstern",
    "weiblich": "s16",
    "maennlich": "m29",
-   "speed": 0.92
+   "speed": 0.92,
+   "vorher": {
+    "w": "s16",
+    "m": "m29"
+   }
   },
   {
    "id": 132,
@@ -1296,7 +1815,11 @@
    "familie": "Geheimnis/Flüstern",
    "weiblich": "s18",
    "maennlich": "s19",
-   "speed": 0.88
+   "speed": 0.88,
+   "vorher": {
+    "w": "s18",
+    "m": "s19"
+   }
   },
   {
    "id": 133,
@@ -1304,7 +1827,11 @@
    "familie": "Geheimnis/Flüstern",
    "weiblich": "f19",
    "maennlich": "s20",
-   "speed": 0.87
+   "speed": 0.87,
+   "vorher": {
+    "w": "f19",
+    "m": "s20"
+   }
   },
   {
    "id": 134,
@@ -1312,15 +1839,23 @@
    "familie": "Geheimnis/Flüstern",
    "weiblich": "s03",
    "maennlich": "m10",
-   "speed": 0.87
+   "speed": 0.87,
+   "vorher": {
+    "w": "s03",
+    "m": "m10"
+   }
   },
   {
    "id": 135,
    "emotion": "Vertraulichkeit",
    "familie": "Geheimnis/Flüstern",
    "weiblich": "f24",
-   "maennlich": "m04",
-   "speed": 0.9
+   "maennlich": "m22",
+   "speed": 0.9,
+   "vorher": {
+    "w": "f24",
+    "m": "m04"
+   }
   },
   {
    "id": 136,
@@ -1328,7 +1863,11 @@
    "familie": "Begeisterung",
    "weiblich": "f16",
    "maennlich": "m07",
-   "speed": 1.1
+   "speed": 1.1,
+   "vorher": {
+    "w": "f16",
+    "m": "m07"
+   }
   },
   {
    "id": 137,
@@ -1336,7 +1875,11 @@
    "familie": "Begeisterung",
    "weiblich": "s22",
    "maennlich": "m17",
-   "speed": 1.12
+   "speed": 1.12,
+   "vorher": {
+    "w": "s22",
+    "m": "m17"
+   }
   },
   {
    "id": 138,
@@ -1344,7 +1887,11 @@
    "familie": "Begeisterung",
    "weiblich": "s14",
    "maennlich": "s17",
-   "speed": 1.14
+   "speed": 1.14,
+   "vorher": {
+    "w": "s14",
+    "m": "s17"
+   }
   },
   {
    "id": 139,
@@ -1352,15 +1899,23 @@
    "familie": "Begeisterung",
    "weiblich": "f25",
    "maennlich": "m20",
-   "speed": 1.13
+   "speed": 1.13,
+   "vorher": {
+    "w": "f25",
+    "m": "m20"
+   }
   },
   {
    "id": 140,
    "emotion": "Schwung",
    "familie": "Begeisterung",
    "weiblich": "f13",
-   "maennlich": "m06",
-   "speed": 1.12
+   "maennlich": "m26",
+   "speed": 1.12,
+   "vorher": {
+    "w": "f13",
+    "m": "m06"
+   }
   },
   {
    "id": 141,
@@ -1368,23 +1923,35 @@
    "familie": "Begeisterung",
    "weiblich": "f27",
    "maennlich": "m15",
-   "speed": 1.13
+   "speed": 1.13,
+   "vorher": {
+    "w": "f27",
+    "m": "m15"
+   }
   },
   {
    "id": 142,
    "emotion": "Weisheit",
    "familie": "Weisheit",
-   "weiblich": "f11",
+   "weiblich": "m03",
    "maennlich": "s12",
-   "speed": 0.9
+   "speed": 0.9,
+   "vorher": {
+    "w": "f11",
+    "m": "s12"
+   }
   },
   {
    "id": 143,
    "emotion": "Besonnenheit",
    "familie": "Weisheit",
-   "weiblich": "f32",
+   "weiblich": "s23",
    "maennlich": "m32",
-   "speed": 0.89
+   "speed": 0.89,
+   "vorher": {
+    "w": "f32",
+    "m": "m32"
+   }
   },
   {
    "id": 144,
@@ -1392,23 +1959,35 @@
    "familie": "Weisheit",
    "weiblich": "f03",
    "maennlich": "m22",
-   "speed": 0.88
+   "speed": 0.88,
+   "vorher": {
+    "w": "f03",
+    "m": "m22"
+   }
   },
   {
    "id": 145,
    "emotion": "Einsicht",
    "familie": "Weisheit",
-   "weiblich": "f21",
+   "weiblich": "f07",
    "maennlich": "m13",
-   "speed": 0.9
+   "speed": 0.9,
+   "vorher": {
+    "w": "f21",
+    "m": "m13"
+   }
   },
   {
    "id": 146,
    "emotion": "Reife",
    "familie": "Weisheit",
-   "weiblich": "s21",
-   "maennlich": "m03",
-   "speed": 0.89
+   "weiblich": "f01",
+   "maennlich": "f11",
+   "speed": 0.89,
+   "vorher": {
+    "w": "s21",
+    "m": "m03"
+   }
   },
   {
    "id": 147,
@@ -1416,23 +1995,35 @@
    "familie": "Weisheit",
    "weiblich": "s02",
    "maennlich": "m08",
-   "speed": 0.9
+   "speed": 0.9,
+   "vorher": {
+    "w": "s02",
+    "m": "m08"
+   }
   },
   {
    "id": 148,
    "emotion": "Unschuld",
    "familie": "Kinderlachen/Unschuld",
    "weiblich": "s23",
-   "maennlich": "m02",
-   "speed": 1.05
+   "maennlich": "m24",
+   "speed": 1.05,
+   "vorher": {
+    "w": "s23",
+    "m": "m02"
+   }
   },
   {
    "id": 149,
    "emotion": "Kinderlachen",
    "familie": "Kinderlachen/Unschuld",
    "weiblich": "f28",
-   "maennlich": "s01",
-   "speed": 1.1
+   "maennlich": "m12",
+   "speed": 1.1,
+   "vorher": {
+    "w": "f28",
+    "m": "s01"
+   }
   },
   {
    "id": 150,
@@ -1440,7 +2031,11 @@
    "familie": "Kinderlachen/Unschuld",
    "weiblich": "f01",
    "maennlich": "m26",
-   "speed": 1.03
+   "speed": 1.03,
+   "vorher": {
+    "w": "f01",
+    "m": "m26"
+   }
   },
   {
    "id": 151,
@@ -1448,15 +2043,23 @@
    "familie": "Kinderlachen/Unschuld",
    "weiblich": "s03",
    "maennlich": "s08",
-   "speed": 1.07
+   "speed": 1.07,
+   "vorher": {
+    "w": "s03",
+    "m": "s08"
+   }
   },
   {
    "id": 152,
    "emotion": "Arglosigkeit",
    "familie": "Kinderlachen/Unschuld",
    "weiblich": "s22",
-   "maennlich": "m11",
-   "speed": 1.05
+   "maennlich": "m14",
+   "speed": 1.05,
+   "vorher": {
+    "w": "s22",
+    "m": "m11"
+   }
   },
   {
    "id": 153,
@@ -1464,82 +2067,804 @@
    "familie": "Kinderlachen/Unschuld",
    "weiblich": "f30",
    "maennlich": "s09",
-   "speed": 1.11
+   "speed": 1.11,
+   "vorher": {
+    "w": "f30",
+    "m": "s09"
+   }
   }
  ],
  "nutzung_je_stimme": {
-  "f01": 5,
-  "f02": 4,
-  "f03": 4,
-  "f05": 4,
-  "f06": 4,
-  "f07": 3,
-  "f11": 4,
-  "f12": 4,
-  "f13": 3,
-  "f14": 4,
-  "f15": 4,
-  "f16": 4,
-  "f18": 4,
-  "f19": 4,
-  "f20": 4,
-  "f21": 5,
-  "f24": 5,
-  "f25": 3,
-  "f26": 4,
-  "f27": 4,
-  "f28": 4,
-  "f29": 4,
-  "f30": 5,
-  "f31": 4,
-  "f32": 4,
-  "s02": 5,
-  "s03": 5,
-  "s05": 4,
-  "s06": 4,
-  "s13": 4,
-  "s14": 3,
-  "s15": 4,
-  "s16": 5,
-  "s18": 4,
-  "s21": 5,
-  "s22": 5,
-  "s23": 4,
-  "m02": 5,
-  "m03": 4,
-  "m04": 5,
-  "m06": 4,
-  "m07": 4,
+  "f01": 6,
+  "f03": 5,
+  "f07": 5,
+  "f12": 5,
+  "f13": 5,
+  "f14": 5,
+  "f15": 5,
+  "f16": 5,
+  "f19": 6,
+  "f20": 5,
+  "f24": 6,
+  "f25": 5,
+  "f26": 5,
+  "f27": 5,
+  "f28": 5,
+  "f29": 5,
+  "f30": 6,
+  "m03": 5,
+  "s02": 6,
+  "s03": 6,
+  "s05": 5,
+  "s06": 5,
+  "s13": 5,
+  "s14": 5,
+  "s15": 5,
+  "s16": 6,
+  "s18": 5,
+  "s22": 6,
+  "s23": 5,
+  "f11": 5,
+  "m07": 5,
   "m08": 5,
-  "m09": 4,
-  "m10": 4,
-  "m11": 5,
-  "m12": 4,
-  "m13": 5,
-  "m14": 4,
-  "m15": 4,
-  "m16": 4,
-  "m17": 4,
-  "m20": 5,
-  "m21": 4,
-  "m22": 4,
-  "m24": 4,
-  "m25": 4,
-  "m26": 5,
-  "m27": 5,
-  "m29": 4,
-  "m30": 3,
+  "m09": 5,
+  "m10": 5,
+  "m12": 5,
+  "m13": 6,
+  "m14": 5,
+  "m15": 6,
+  "m16": 5,
+  "m17": 5,
+  "m20": 6,
+  "m21": 5,
+  "m22": 5,
+  "m24": 5,
+  "m26": 6,
+  "m27": 6,
+  "m29": 5,
+  "m30": 5,
   "m32": 5,
-  "s01": 5,
   "s04": 4,
   "s07": 5,
-  "s08": 4,
-  "s09": 5,
-  "s10": 3,
+  "s08": 5,
+  "s09": 6,
+  "s10": 4,
   "s11": 4,
-  "s12": 4,
-  "s17": 2,
-  "s19": 5,
+  "s12": 5,
+  "s17": 5,
+  "s19": 6,
   "s20": 4
+ },
+ "geschlecht_geprueft": {
+  "f01": {
+   "f0": 228.5,
+   "F1": 335,
+   "F2": 884,
+   "entscheidung": "♀",
+   "quelle": "Metadaten (Modellkarte) + Messung",
+   "vorher": "♀",
+   "geaendert": false,
+   "unklar": false
+  },
+  "f02": {
+   "f0": 153.8,
+   "F1": 428,
+   "F2": 1587,
+   "entscheidung": "unklar",
+   "quelle": "Messung",
+   "vorher": "♀",
+   "geaendert": false,
+   "unklar": true
+  },
+  "f03": {
+   "f0": 207.7,
+   "F1": 244,
+   "F2": 925,
+   "entscheidung": "♀",
+   "quelle": "Messung",
+   "vorher": "♀",
+   "geaendert": false,
+   "unklar": false
+  },
+  "f05": {
+   "f0": 150.3,
+   "F1": 362,
+   "F2": 1638,
+   "entscheidung": "unklar",
+   "quelle": "Messung",
+   "vorher": "♀",
+   "geaendert": false,
+   "unklar": true
+  },
+  "f06": {
+   "f0": 170.7,
+   "F1": 787,
+   "F2": 1647,
+   "entscheidung": "unklar",
+   "quelle": "Messung",
+   "vorher": "♀",
+   "geaendert": false,
+   "unklar": true
+  },
+  "f07": {
+   "f0": 221.4,
+   "F1": 379,
+   "F2": 1122,
+   "entscheidung": "♀",
+   "quelle": "Messung",
+   "vorher": "♀",
+   "geaendert": false,
+   "unklar": false
+  },
+  "f11": {
+   "f0": 118.6,
+   "F1": 367,
+   "F2": 1375,
+   "entscheidung": "♂",
+   "quelle": "Messung",
+   "vorher": "♀",
+   "geaendert": true,
+   "unklar": false
+  },
+  "f12": {
+   "f0": 191.6,
+   "F1": 372,
+   "F2": 1204,
+   "entscheidung": "♀",
+   "quelle": "Messung",
+   "vorher": "♀",
+   "geaendert": false,
+   "unklar": false
+  },
+  "f13": {
+   "f0": 287.1,
+   "F1": 326,
+   "F2": 1085,
+   "entscheidung": "♀",
+   "quelle": "Messung",
+   "vorher": "♀",
+   "geaendert": false,
+   "unklar": false
+  },
+  "f14": {
+   "f0": 240,
+   "F1": 413,
+   "F2": 1365,
+   "entscheidung": "♀",
+   "quelle": "Messung",
+   "vorher": "♀",
+   "geaendert": false,
+   "unklar": false
+  },
+  "f15": {
+   "f0": 191.6,
+   "F1": 362,
+   "F2": 1489,
+   "entscheidung": "♀",
+   "quelle": "Messung",
+   "vorher": "♀",
+   "geaendert": false,
+   "unklar": false
+  },
+  "f16": {
+   "f0": 226.5,
+   "F1": 290,
+   "F2": 998,
+   "entscheidung": "♀",
+   "quelle": "Messung",
+   "vorher": "♀",
+   "geaendert": false,
+   "unklar": false
+  },
+  "f18": {
+   "f0": 166.3,
+   "F1": 383,
+   "F2": 1547,
+   "entscheidung": "unklar",
+   "quelle": "Messung",
+   "vorher": "♀",
+   "geaendert": false,
+   "unklar": true
+  },
+  "f19": {
+   "f0": 182.9,
+   "F1": 365,
+   "F2": 1598,
+   "entscheidung": "♀",
+   "quelle": "Messung",
+   "vorher": "♀",
+   "geaendert": false,
+   "unklar": false
+  },
+  "f20": {
+   "f0": 208.9,
+   "F1": 263,
+   "F2": 758,
+   "entscheidung": "♀",
+   "quelle": "Messung",
+   "vorher": "♀",
+   "geaendert": false,
+   "unklar": false
+  },
+  "f21": {
+   "f0": 173.7,
+   "F1": 435,
+   "F2": 1378,
+   "entscheidung": "unklar",
+   "quelle": "Messung",
+   "vorher": "♀",
+   "geaendert": false,
+   "unklar": true
+  },
+  "f24": {
+   "f0": 184,
+   "F1": 371,
+   "F2": 1202,
+   "entscheidung": "♀",
+   "quelle": "Messung",
+   "vorher": "♀",
+   "geaendert": false,
+   "unklar": false
+  },
+  "f25": {
+   "f0": 201.8,
+   "F1": 295,
+   "F2": 743,
+   "entscheidung": "♀",
+   "quelle": "Messung",
+   "vorher": "♀",
+   "geaendert": false,
+   "unklar": false
+  },
+  "f26": {
+   "f0": 189.4,
+   "F1": 424,
+   "F2": 1461,
+   "entscheidung": "♀",
+   "quelle": "Messung",
+   "vorher": "♀",
+   "geaendert": false,
+   "unklar": false
+  },
+  "f27": {
+   "f0": 235.9,
+   "F1": 415,
+   "F2": 985,
+   "entscheidung": "♀",
+   "quelle": "Messung",
+   "vorher": "♀",
+   "geaendert": false,
+   "unklar": false
+  },
+  "f28": {
+   "f0": 271,
+   "F1": 412,
+   "F2": 1009,
+   "entscheidung": "♀",
+   "quelle": "Messung",
+   "vorher": "♀",
+   "geaendert": false,
+   "unklar": false
+  },
+  "f29": {
+   "f0": 191.6,
+   "F1": 318,
+   "F2": 1051,
+   "entscheidung": "♀",
+   "quelle": "Metadaten (Modellkarte) + Messung",
+   "vorher": "♀",
+   "geaendert": false,
+   "unklar": false
+  },
+  "f30": {
+   "f0": 248.5,
+   "F1": 458,
+   "F2": 1157,
+   "entscheidung": "♀",
+   "quelle": "Messung",
+   "vorher": "♀",
+   "geaendert": false,
+   "unklar": false
+  },
+  "f31": {
+   "f0": 164.9,
+   "F1": 337,
+   "F2": 852,
+   "entscheidung": "unklar",
+   "quelle": "Messung",
+   "vorher": "♀",
+   "geaendert": false,
+   "unklar": true
+  },
+  "f32": {
+   "f0": 169.2,
+   "F1": 368,
+   "F2": 1441,
+   "entscheidung": "unklar",
+   "quelle": "Messung",
+   "vorher": "♀",
+   "geaendert": false,
+   "unklar": true
+  },
+  "m02": {
+   "f0": 159.3,
+   "F1": 293,
+   "F2": 1172,
+   "entscheidung": "unklar",
+   "quelle": "Messung",
+   "vorher": "♂",
+   "geaendert": false,
+   "unklar": true
+  },
+  "m03": {
+   "f0": 189.4,
+   "F1": 374,
+   "F2": 1466,
+   "entscheidung": "♀",
+   "quelle": "Messung",
+   "vorher": "♂",
+   "geaendert": true,
+   "unklar": false
+  },
+  "m04": {
+   "f0": 155.6,
+   "F1": 391,
+   "F2": 954,
+   "entscheidung": "unklar",
+   "quelle": "Messung",
+   "vorher": "♂",
+   "geaendert": false,
+   "unklar": true
+  },
+  "m06": {
+   "f0": 154.7,
+   "F1": 292,
+   "F2": 1505,
+   "entscheidung": "unklar",
+   "quelle": "Messung",
+   "vorher": "♂",
+   "geaendert": false,
+   "unklar": true
+  },
+  "m07": {
+   "f0": 66.6,
+   "F1": 568,
+   "F2": 1493,
+   "entscheidung": "♂",
+   "quelle": "Metadaten (Modellkarte) + Messung",
+   "vorher": "♂",
+   "geaendert": false,
+   "unklar": false
+  },
+  "m08": {
+   "f0": 96.9,
+   "F1": 531,
+   "F2": 1628,
+   "entscheidung": "♂",
+   "quelle": "Messung",
+   "vorher": "♂",
+   "geaendert": false,
+   "unklar": false
+  },
+  "m09": {
+   "f0": 96.4,
+   "F1": 370,
+   "F2": 1447,
+   "entscheidung": "♂",
+   "quelle": "Messung",
+   "vorher": "♂",
+   "geaendert": false,
+   "unklar": false
+  },
+  "m10": {
+   "f0": 109.4,
+   "F1": 362,
+   "F2": 1118,
+   "entscheidung": "♂",
+   "quelle": "Metadaten (Modellkarte) + Messung",
+   "vorher": "♂",
+   "geaendert": false,
+   "unklar": false
+  },
+  "m11": {
+   "f0": 154.7,
+   "F1": 315,
+   "F2": 1007,
+   "entscheidung": "unklar",
+   "quelle": "Messung",
+   "vorher": "♂",
+   "geaendert": false,
+   "unklar": true
+  },
+  "m12": {
+   "f0": 103.9,
+   "F1": 377,
+   "F2": 1465,
+   "entscheidung": "♂",
+   "quelle": "Messung",
+   "vorher": "♂",
+   "geaendert": false,
+   "unklar": false
+  },
+  "m13": {
+   "f0": 106.9,
+   "F1": 351,
+   "F2": 1343,
+   "entscheidung": "♂",
+   "quelle": "Messung",
+   "vorher": "♂",
+   "geaendert": false,
+   "unklar": false
+  },
+  "m14": {
+   "f0": 89.4,
+   "F1": 373,
+   "F2": 1463,
+   "entscheidung": "♂",
+   "quelle": "Messung",
+   "vorher": "♂",
+   "geaendert": false,
+   "unklar": false
+  },
+  "m15": {
+   "f0": 75.6,
+   "F1": 324,
+   "F2": 1476,
+   "entscheidung": "♂",
+   "quelle": "Messung",
+   "vorher": "♂",
+   "geaendert": false,
+   "unklar": false
+  },
+  "m16": {
+   "f0": 83.4,
+   "F1": 365,
+   "F2": 1518,
+   "entscheidung": "♂",
+   "quelle": "Messung",
+   "vorher": "♂",
+   "geaendert": false,
+   "unklar": false
+  },
+  "m17": {
+   "f0": 96.4,
+   "F1": 396,
+   "F2": 1270,
+   "entscheidung": "♂",
+   "quelle": "Messung",
+   "vorher": "♂",
+   "geaendert": false,
+   "unklar": false
+  },
+  "m20": {
+   "f0": 130.1,
+   "F1": 532,
+   "F2": 1493,
+   "entscheidung": "♂",
+   "quelle": "Messung",
+   "vorher": "♂",
+   "geaendert": false,
+   "unklar": false
+  },
+  "m21": {
+   "f0": 96.9,
+   "F1": 376,
+   "F2": 1450,
+   "entscheidung": "♂",
+   "quelle": "Messung",
+   "vorher": "♂",
+   "geaendert": false,
+   "unklar": false
+  },
+  "m22": {
+   "f0": 81,
+   "F1": 650,
+   "F2": 1758,
+   "entscheidung": "♂",
+   "quelle": "Metadaten (Modellkarte) + Messung",
+   "vorher": "♂",
+   "geaendert": false,
+   "unklar": false
+  },
+  "m24": {
+   "f0": 112,
+   "F1": 387,
+   "F2": 1362,
+   "entscheidung": "♂",
+   "quelle": "Messung",
+   "vorher": "♂",
+   "geaendert": false,
+   "unklar": false
+  },
+  "m25": {
+   "f0": 152.9,
+   "F1": 787,
+   "F2": 1801,
+   "entscheidung": "unklar",
+   "quelle": "Messung",
+   "vorher": "♂",
+   "geaendert": false,
+   "unklar": true
+  },
+  "m26": {
+   "f0": 127.9,
+   "F1": 325,
+   "F2": 1076,
+   "entscheidung": "♂",
+   "quelle": "Messung",
+   "vorher": "♂",
+   "geaendert": false,
+   "unklar": false
+  },
+  "m27": {
+   "f0": 143.5,
+   "F1": 262,
+   "F2": 1262,
+   "entscheidung": "♂",
+   "quelle": "Messung",
+   "vorher": "♂",
+   "geaendert": false,
+   "unklar": false
+  },
+  "m29": {
+   "f0": 75.2,
+   "F1": 577,
+   "F2": 1569,
+   "entscheidung": "♂",
+   "quelle": "Messung",
+   "vorher": "♂",
+   "geaendert": false,
+   "unklar": false
+  },
+  "m30": {
+   "f0": 129.4,
+   "F1": 354,
+   "F2": 1131,
+   "entscheidung": "♂",
+   "quelle": "Messung",
+   "vorher": "♂",
+   "geaendert": false,
+   "unklar": false
+  },
+  "m32": {
+   "f0": 104.5,
+   "F1": 352,
+   "F2": 1472,
+   "entscheidung": "♂",
+   "quelle": "Messung",
+   "vorher": "♂",
+   "geaendert": false,
+   "unklar": false
+  },
+  "s01": {
+   "f0": 150.8,
+   "F1": 363,
+   "F2": 1350,
+   "entscheidung": "unklar",
+   "quelle": "Messung",
+   "vorher": "♂",
+   "geaendert": false,
+   "unklar": true
+  },
+  "s02": {
+   "f0": 177.2,
+   "F1": 379,
+   "F2": 1263,
+   "entscheidung": "♀",
+   "quelle": "Messung",
+   "vorher": "♀",
+   "geaendert": false,
+   "unklar": false
+  },
+  "s03": {
+   "f0": 298.9,
+   "F1": 393,
+   "F2": 1228,
+   "entscheidung": "♀",
+   "quelle": "Messung",
+   "vorher": "♀",
+   "geaendert": false,
+   "unklar": false
+  },
+  "s04": {
+   "f0": 81,
+   "F1": 326,
+   "F2": 1521,
+   "entscheidung": "♂",
+   "quelle": "Messung",
+   "vorher": "♂",
+   "geaendert": false,
+   "unklar": false
+  },
+  "s05": {
+   "f0": 194.9,
+   "F1": 284,
+   "F2": 1092,
+   "entscheidung": "♀",
+   "quelle": "Messung",
+   "vorher": "♀",
+   "geaendert": false,
+   "unklar": false
+  },
+  "s06": {
+   "f0": 208.9,
+   "F1": 248,
+   "F2": 830,
+   "entscheidung": "♀",
+   "quelle": "Messung",
+   "vorher": "♀",
+   "geaendert": false,
+   "unklar": false
+  },
+  "s07": {
+   "f0": 128.6,
+   "F1": 459,
+   "F2": 1609,
+   "entscheidung": "♂",
+   "quelle": "Messung",
+   "vorher": "♂",
+   "geaendert": false,
+   "unklar": false
+  },
+  "s08": {
+   "f0": 70.5,
+   "F1": 345,
+   "F2": 1383,
+   "entscheidung": "♂",
+   "quelle": "Messung",
+   "vorher": "♂",
+   "geaendert": false,
+   "unklar": false
+  },
+  "s09": {
+   "f0": 126.4,
+   "F1": 329,
+   "F2": 1481,
+   "entscheidung": "♂",
+   "quelle": "Messung",
+   "vorher": "♂",
+   "geaendert": false,
+   "unklar": false
+  },
+  "s10": {
+   "f0": 84.9,
+   "F1": 413,
+   "F2": 1375,
+   "entscheidung": "♂",
+   "quelle": "Messung",
+   "vorher": "♂",
+   "geaendert": false,
+   "unklar": false
+  },
+  "s11": {
+   "f0": 67,
+   "F1": 440,
+   "F2": 1567,
+   "entscheidung": "♂",
+   "quelle": "Messung",
+   "vorher": "♂",
+   "geaendert": false,
+   "unklar": false
+  },
+  "s12": {
+   "f0": 106.9,
+   "F1": 359,
+   "F2": 1521,
+   "entscheidung": "♂",
+   "quelle": "Messung",
+   "vorher": "♂",
+   "geaendert": false,
+   "unklar": false
+  },
+  "s13": {
+   "f0": 207.7,
+   "F1": 261,
+   "F2": 859,
+   "entscheidung": "♀",
+   "quelle": "Messung",
+   "vorher": "♀",
+   "geaendert": false,
+   "unklar": false
+  },
+  "s14": {
+   "f0": 223.9,
+   "F1": 310,
+   "F2": 963,
+   "entscheidung": "♀",
+   "quelle": "Messung",
+   "vorher": "♀",
+   "geaendert": false,
+   "unklar": false
+  },
+  "s15": {
+   "f0": 247,
+   "F1": 450,
+   "F2": 1393,
+   "entscheidung": "♀",
+   "quelle": "Messung",
+   "vorher": "♀",
+   "geaendert": false,
+   "unklar": false
+  },
+  "s16": {
+   "f0": 192.7,
+   "F1": 497,
+   "F2": 1552,
+   "entscheidung": "♀",
+   "quelle": "Messung",
+   "vorher": "♀",
+   "geaendert": false,
+   "unklar": false
+  },
+  "s17": {
+   "f0": 83.4,
+   "F1": 458,
+   "F2": 1630,
+   "entscheidung": "♂",
+   "quelle": "Messung",
+   "vorher": "♂",
+   "geaendert": false,
+   "unklar": false
+  },
+  "s18": {
+   "f0": 294.6,
+   "F1": 476,
+   "F2": 1395,
+   "entscheidung": "♀",
+   "quelle": "Messung",
+   "vorher": "♀",
+   "geaendert": false,
+   "unklar": false
+  },
+  "s19": {
+   "f0": 127.9,
+   "F1": 342,
+   "F2": 1715,
+   "entscheidung": "♂",
+   "quelle": "Messung",
+   "vorher": "♂",
+   "geaendert": false,
+   "unklar": false
+  },
+  "s20": {
+   "f0": 68.1,
+   "F1": 678,
+   "F2": 1686,
+   "entscheidung": "♂",
+   "quelle": "Messung",
+   "vorher": "♂",
+   "geaendert": false,
+   "unklar": false
+  },
+  "s21": {
+   "f0": 173.7,
+   "F1": 386,
+   "F2": 1486,
+   "entscheidung": "unklar",
+   "quelle": "Messung",
+   "vorher": "♀",
+   "geaendert": false,
+   "unklar": true
+  },
+  "s22": {
+   "f0": 326,
+   "F1": 373,
+   "F2": 996,
+   "entscheidung": "♀",
+   "quelle": "Messung",
+   "vorher": "♀",
+   "geaendert": false,
+   "unklar": false
+  },
+  "s23": {
+   "f0": 357.5,
+   "F1": 447,
+   "F2": 1055,
+   "entscheidung": "♀",
+   "quelle": "Messung",
+   "vorher": "♀",
+   "geaendert": false,
+   "unklar": false
+  }
  }
 }
