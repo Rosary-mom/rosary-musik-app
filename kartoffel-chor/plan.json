@@ -1,0 +1,194 @@
+[
+ {
+  "fam": "Freude",
+  "slug": "freude",
+  "w": "f01",
+  "m": "m02",
+  "speed": 1.05,
+  "satz": "Juhu, die Sonne scheint, und Knolla summt ihr Morgenlied!"
+ },
+ {
+  "fam": "Jubel",
+  "slug": "jubel",
+  "w": "f29",
+  "m": "m15",
+  "speed": 1.08,
+  "satz": "Hurra! Wir haben es geschafft! Der ganze Hain singt mit!"
+ },
+ {
+  "fam": "Ruhe/Frieden",
+  "slug": "ruhe-frieden",
+  "w": "s02",
+  "m": "m32",
+  "speed": 0.9,
+  "satz": "Der Teich liegt still, und leise atmet der Wald."
+ },
+ {
+  "fam": "Andacht",
+  "slug": "andacht",
+  "w": "f05",
+  "m": "s12",
+  "speed": 0.88,
+  "satz": "Im Abendlicht falten wir die Hände und danken für diesen Tag."
+ },
+ {
+  "fam": "Zärtlichkeit",
+  "slug": "zaertlichkeit",
+  "w": "f28",
+  "m": "s01",
+  "speed": 0.92,
+  "satz": "Schlaf gut, kleine Knolla, ich bin ganz nah bei dir."
+ },
+ {
+  "fam": "Trauer",
+  "slug": "trauer",
+  "w": "f31",
+  "m": "m21",
+  "speed": 0.85,
+  "satz": "Das alte Blatt ist gefallen, und ich vermisse es sehr."
+ },
+ {
+  "fam": "Sehnsucht",
+  "slug": "sehnsucht",
+  "w": "f24",
+  "m": "s08",
+  "speed": 0.9,
+  "satz": "Ach, wie gern wäre ich jetzt dort drüben, hinter den Hügeln."
+ },
+ {
+  "fam": "Staunen",
+  "slug": "staunen",
+  "w": "s23",
+  "m": "m17",
+  "speed": 0.95,
+  "satz": "Oh, sieh nur! So viele Sterne über dem Hain!"
+ },
+ {
+  "fam": "Neugier",
+  "slug": "neugier",
+  "w": "f02",
+  "m": "m21",
+  "speed": 1.05,
+  "satz": "Was raschelt da unter dem Laub? Ich muss nachsehen!"
+ },
+ {
+  "fam": "Humor/Schalk",
+  "slug": "humor-schalk",
+  "w": "s14",
+  "m": "m17",
+  "speed": 1.08,
+  "satz": "Eine Kartoffel mit Kopfhörern? Na, das ist ja ein Knaller!"
+ },
+ {
+  "fam": "Mut/Triumph",
+  "slug": "mut-triumph",
+  "w": "f05",
+  "m": "s12",
+  "speed": 1,
+  "satz": "Wir fürchten uns nicht. Gemeinsam gehen wir voran!"
+ },
+ {
+  "fam": "Ernst",
+  "slug": "ernst",
+  "w": "s05",
+  "m": "m08",
+  "speed": 0.95,
+  "satz": "Hört genau zu. Diese Regel gilt für alle im Hain."
+ },
+ {
+  "fam": "Angst/Spannung",
+  "slug": "angst-spannung",
+  "w": "f07",
+  "m": "m30",
+  "speed": 1.1,
+  "satz": "Was war das für ein Geräusch? Da ist doch jemand!"
+ },
+ {
+  "fam": "Zorn",
+  "slug": "zorn",
+  "w": "s13",
+  "m": "m20",
+  "speed": 1.05,
+  "satz": "Nein! Wer hat schon wieder meine Noten zertrampelt?"
+ },
+ {
+  "fam": "Trost",
+  "slug": "trost",
+  "w": "f26",
+  "m": "s12",
+  "speed": 0.9,
+  "satz": "Alles wird gut. Ich bleibe bei dir, bis die Sonne kommt."
+ },
+ {
+  "fam": "Würde",
+  "slug": "wuerde",
+  "w": "f11",
+  "m": "m29",
+  "speed": 0.92,
+  "satz": "Mit erhobenem Haupt schreiten wir durch das goldene Tor."
+ },
+ {
+  "fam": "Verspieltheit",
+  "slug": "verspieltheit",
+  "w": "s03",
+  "m": "m15",
+  "speed": 1.1,
+  "satz": "Fang mich doch! Ich hüpfe schneller als du!"
+ },
+ {
+  "fam": "Müdigkeit",
+  "slug": "muedigkeit",
+  "w": "s02",
+  "m": "m09",
+  "speed": 0.82,
+  "satz": "Hmm, nur noch fünf Minuten, dann stehe ich auf."
+ },
+ {
+  "fam": "Erzählen",
+  "slug": "erzaehlen",
+  "w": "f02",
+  "m": "m07",
+  "speed": 1,
+  "satz": "Es war einmal, im Hain der Weisen, eine kleine Kartoffel."
+ },
+ {
+  "fam": "Nachricht/Sachlichkeit",
+  "slug": "nachricht-sachlichkeit",
+  "w": "s05",
+  "m": "m25",
+  "speed": 1,
+  "satz": "Heute im Hain: zwölf Grad, leichter Wind, kein Regen."
+ },
+ {
+  "fam": "Geheimnis/Flüstern",
+  "slug": "geheimnis-fluestern",
+  "w": "f19",
+  "m": "m30",
+  "speed": 0.9,
+  "satz": "Psst, ich verrate dir ein Geheimnis, aber nur dir."
+ },
+ {
+  "fam": "Begeisterung",
+  "slug": "begeisterung",
+  "w": "f16",
+  "m": "m07",
+  "speed": 1.1,
+  "satz": "Das ist großartig! Lasst uns sofort ein neues Lied singen!"
+ },
+ {
+  "fam": "Weisheit",
+  "slug": "weisheit",
+  "w": "f11",
+  "m": "s12",
+  "speed": 0.9,
+  "satz": "Wer langsam wächst, der wurzelt tief."
+ },
+ {
+  "fam": "Kinderlachen/Unschuld",
+  "slug": "kinderlachen-unschuld",
+  "w": "s23",
+  "m": "m02",
+  "speed": 1.05,
+  "satz": "Hihi, die Pommes kitzeln mich am Bauch!"
+ }
+]

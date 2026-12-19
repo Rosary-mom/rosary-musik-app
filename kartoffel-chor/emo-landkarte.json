@@ -1,0 +1,1545 @@
+{
+ "titel": "Der Kartoffel-Chor – EMO-Landkarte",
+ "hinweis": "nur gemessen, nicht angehört",
+ "lizenz": "*Kartoffel-TinyVoca von SebastianBodza (CC-BY-4.0)",
+ "quelle_hinweis": "Eigene deutsche Emotionsliste (153 Begriffe in 24 Familien, nicht die interne Liste von Anthropic).",
+ "stimmen_aufteilung": {
+  "gesamt_nutzbar": 73,
+  "ausgelassen": [
+   "f04"
+  ],
+  "weiblich_seite": {
+   "anzahl": 37,
+   "regel": "alle f* plus s* mit Median-F0 >= 165 Hz",
+   "stimmen": [
+    "f01",
+    "f02",
+    "f03",
+    "f05",
+    "f06",
+    "f07",
+    "f11",
+    "f12",
+    "f13",
+    "f14",
+    "f15",
+    "f16",
+    "f18",
+    "f19",
+    "f20",
+    "f21",
+    "f24",
+    "f25",
+    "f26",
+    "f27",
+    "f28",
+    "f29",
+    "f30",
+    "f31",
+    "f32",
+    "s02",
+    "s03",
+    "s05",
+    "s06",
+    "s13",
+    "s14",
+    "s15",
+    "s16",
+    "s18",
+    "s21",
+    "s22",
+    "s23"
+   ]
+  },
+  "maennlich_seite": {
+   "anzahl": 36,
+   "regel": "alle m* plus s* mit Median-F0 < 165 Hz",
+   "stimmen": [
+    "m02",
+    "m03",
+    "m04",
+    "m06",
+    "m07",
+    "m08",
+    "m09",
+    "m10",
+    "m11",
+    "m12",
+    "m13",
+    "m14",
+    "m15",
+    "m16",
+    "m17",
+    "m20",
+    "m21",
+    "m22",
+    "m24",
+    "m25",
+    "m26",
+    "m27",
+    "m29",
+    "m30",
+    "m32",
+    "s01",
+    "s04",
+    "s07",
+    "s08",
+    "s09",
+    "s10",
+    "s11",
+    "s12",
+    "s17",
+    "s19",
+    "s20"
+   ]
+  },
+  "erzaehler_anker": "m07"
+ },
+ "familien": [
+  {
+   "familie": "Freude",
+   "basis_speed": 1.05,
+   "klangprofil": "hell, beschwingt",
+   "anzahl": 7
+  },
+  {
+   "familie": "Jubel",
+   "basis_speed": 1.08,
+   "klangprofil": "hoch, weite Melodie, kräftig",
+   "anzahl": 6
+  },
+  {
+   "familie": "Ruhe/Frieden",
+   "basis_speed": 0.9,
+   "klangprofil": "tiefer, flach, langsam",
+   "anzahl": 7
+  },
+  {
+   "familie": "Andacht",
+   "basis_speed": 0.88,
+   "klangprofil": "tief, getragen, dunkel",
+   "anzahl": 6
+  },
+  {
+   "familie": "Zärtlichkeit",
+   "basis_speed": 0.92,
+   "klangprofil": "höher, leise, weich",
+   "anzahl": 7
+  },
+  {
+   "familie": "Trauer",
+   "basis_speed": 0.85,
+   "klangprofil": "monoton, langsam, dunkel, leise",
+   "anzahl": 7
+  },
+  {
+   "familie": "Sehnsucht",
+   "basis_speed": 0.9,
+   "klangprofil": "melodisch, langsam",
+   "anzahl": 7
+  },
+  {
+   "familie": "Staunen",
+   "basis_speed": 0.95,
+   "klangprofil": "hoch, weite Melodie, langsamer",
+   "anzahl": 6
+  },
+  {
+   "familie": "Neugier",
+   "basis_speed": 1.05,
+   "klangprofil": "hell, flink, fragend",
+   "anzahl": 6
+  },
+  {
+   "familie": "Humor/Schalk",
+   "basis_speed": 1.08,
+   "klangprofil": "lebhaft, hell, sprunghaft",
+   "anzahl": 7
+  },
+  {
+   "familie": "Mut/Triumph",
+   "basis_speed": 1,
+   "klangprofil": "tief-kräftig, melodisch",
+   "anzahl": 7
+  },
+  {
+   "familie": "Ernst",
+   "basis_speed": 0.95,
+   "klangprofil": "tief, flach, sachlich",
+   "anzahl": 6
+  },
+  {
+   "familie": "Angst/Spannung",
+   "basis_speed": 1.1,
+   "klangprofil": "hoch, gepresst, schnell",
+   "anzahl": 7
+  },
+  {
+   "familie": "Zorn",
+   "basis_speed": 1.05,
+   "klangprofil": "hart, hell, laut",
+   "anzahl": 7
+  },
+  {
+   "familie": "Trost",
+   "basis_speed": 0.9,
+   "klangprofil": "warm, ruhig, präsent",
+   "anzahl": 7
+  },
+  {
+   "familie": "Würde",
+   "basis_speed": 0.92,
+   "klangprofil": "sehr tief, getragen, präsent",
+   "anzahl": 6
+  },
+  {
+   "familie": "Verspieltheit",
+   "basis_speed": 1.1,
+   "klangprofil": "hoch, flink",
+   "anzahl": 6
+  },
+  {
+   "familie": "Müdigkeit",
+   "basis_speed": 0.82,
+   "klangprofil": "flach, langsam, leise",
+   "anzahl": 6
+  },
+  {
+   "familie": "Erzählen",
+   "basis_speed": 1,
+   "klangprofil": "ausgewogen, Mitte (Anker m07)",
+   "anzahl": 6
+  },
+  {
+   "familie": "Nachricht/Sachlichkeit",
+   "basis_speed": 1,
+   "klangprofil": "neutral, zügig, flach",
+   "anzahl": 5
+  },
+  {
+   "familie": "Geheimnis/Flüstern",
+   "basis_speed": 0.9,
+   "klangprofil": "hell-hauchig, leise",
+   "anzahl": 6
+  },
+  {
+   "familie": "Begeisterung",
+   "basis_speed": 1.1,
+   "klangprofil": "schnell, kräftig",
+   "anzahl": 6
+  },
+  {
+   "familie": "Weisheit",
+   "basis_speed": 0.9,
+   "klangprofil": "tief, melodisch, langsam",
+   "anzahl": 6
+  },
+  {
+   "familie": "Kinderlachen/Unschuld",
+   "basis_speed": 1.05,
+   "klangprofil": "sehr hoch, unbeschwert",
+   "anzahl": 6
+  }
+ ],
+ "emotionen": [
+  {
+   "id": 1,
+   "emotion": "Freude",
+   "familie": "Freude",
+   "weiblich": "f01",
+   "maennlich": "m02",
+   "speed": 1.05
+  },
+  {
+   "id": 2,
+   "emotion": "Fröhlichkeit",
+   "familie": "Freude",
+   "weiblich": "f21",
+   "maennlich": "m27",
+   "speed": 1.07
+  },
+  {
+   "id": 3,
+   "emotion": "Heiterkeit",
+   "familie": "Freude",
+   "weiblich": "s22",
+   "maennlich": "m04",
+   "speed": 1.05
+  },
+  {
+   "id": 4,
+   "emotion": "Vergnügen",
+   "familie": "Freude",
+   "weiblich": "f24",
+   "maennlich": "m26",
+   "speed": 1.07
+  },
+  {
+   "id": 5,
+   "emotion": "Frohsinn",
+   "familie": "Freude",
+   "weiblich": "f16",
+   "maennlich": "m24",
+   "speed": 1.06
+  },
+  {
+   "id": 6,
+   "emotion": "Lebenslust",
+   "familie": "Freude",
+   "weiblich": "f15",
+   "maennlich": "s07",
+   "speed": 1.09
+  },
+  {
+   "id": 7,
+   "emotion": "Munterkeit",
+   "familie": "Freude",
+   "weiblich": "f30",
+   "maennlich": "m20",
+   "speed": 1.08
+  },
+  {
+   "id": 8,
+   "emotion": "Jubel",
+   "familie": "Jubel",
+   "weiblich": "f29",
+   "maennlich": "m15",
+   "speed": 1.08
+  },
+  {
+   "id": 9,
+   "emotion": "Euphorie",
+   "familie": "Jubel",
+   "weiblich": "s18",
+   "maennlich": "s04",
+   "speed": 1.12
+  },
+  {
+   "id": 10,
+   "emotion": "Ekstase",
+   "familie": "Jubel",
+   "weiblich": "s06",
+   "maennlich": "m25",
+   "speed": 1.13
+  },
+  {
+   "id": 11,
+   "emotion": "Hochgefühl",
+   "familie": "Jubel",
+   "weiblich": "s15",
+   "maennlich": "s09",
+   "speed": 1.1
+  },
+  {
+   "id": 12,
+   "emotion": "Überschwang",
+   "familie": "Jubel",
+   "weiblich": "f26",
+   "maennlich": "s19",
+   "speed": 1.11
+  },
+  {
+   "id": 13,
+   "emotion": "Freudentaumel",
+   "familie": "Jubel",
+   "weiblich": "s03",
+   "maennlich": "m03",
+   "speed": 1.12
+  },
+  {
+   "id": 14,
+   "emotion": "Ruhe",
+   "familie": "Ruhe/Frieden",
+   "weiblich": "s02",
+   "maennlich": "m32",
+   "speed": 0.9
+  },
+  {
+   "id": 15,
+   "emotion": "Innerer Frieden",
+   "familie": "Ruhe/Frieden",
+   "weiblich": "s21",
+   "maennlich": "m08",
+   "speed": 0.88
+  },
+  {
+   "id": 16,
+   "emotion": "Gelassenheit",
+   "familie": "Ruhe/Frieden",
+   "weiblich": "f20",
+   "maennlich": "s01",
+   "speed": 0.9
+  },
+  {
+   "id": 17,
+   "emotion": "Ausgeglichenheit",
+   "familie": "Ruhe/Frieden",
+   "weiblich": "s16",
+   "maennlich": "m12",
+   "speed": 0.91
+  },
+  {
+   "id": 18,
+   "emotion": "Harmonie",
+   "familie": "Ruhe/Frieden",
+   "weiblich": "s05",
+   "maennlich": "s11",
+   "speed": 0.89
+  },
+  {
+   "id": 19,
+   "emotion": "Stille",
+   "familie": "Ruhe/Frieden",
+   "weiblich": "f02",
+   "maennlich": "m14",
+   "speed": 0.86
+  },
+  {
+   "id": 20,
+   "emotion": "Entspannung",
+   "familie": "Ruhe/Frieden",
+   "weiblich": "f14",
+   "maennlich": "m13",
+   "speed": 0.88
+  },
+  {
+   "id": 21,
+   "emotion": "Andacht",
+   "familie": "Andacht",
+   "weiblich": "f05",
+   "maennlich": "s12",
+   "speed": 0.88
+  },
+  {
+   "id": 22,
+   "emotion": "Ehrfurcht",
+   "familie": "Andacht",
+   "weiblich": "f11",
+   "maennlich": "m32",
+   "speed": 0.86
+  },
+  {
+   "id": 23,
+   "emotion": "Frömmigkeit",
+   "familie": "Andacht",
+   "weiblich": "f18",
+   "maennlich": "s20",
+   "speed": 0.87
+  },
+  {
+   "id": 24,
+   "emotion": "Hingabe",
+   "familie": "Andacht",
+   "weiblich": "f32",
+   "maennlich": "m08",
+   "speed": 0.88
+  },
+  {
+   "id": 25,
+   "emotion": "Dankbarkeit",
+   "familie": "Andacht",
+   "weiblich": "f03",
+   "maennlich": "m29",
+   "speed": 0.9
+  },
+  {
+   "id": 26,
+   "emotion": "Demut",
+   "familie": "Andacht",
+   "weiblich": "f12",
+   "maennlich": "m09",
+   "speed": 0.86
+  },
+  {
+   "id": 27,
+   "emotion": "Zärtlichkeit",
+   "familie": "Zärtlichkeit",
+   "weiblich": "f28",
+   "maennlich": "s01",
+   "speed": 0.92
+  },
+  {
+   "id": 28,
+   "emotion": "Liebe",
+   "familie": "Zärtlichkeit",
+   "weiblich": "s02",
+   "maennlich": "m11",
+   "speed": 0.92
+  },
+  {
+   "id": 29,
+   "emotion": "Geborgenheit",
+   "familie": "Zärtlichkeit",
+   "weiblich": "s16",
+   "maennlich": "m02",
+   "speed": 0.9
+  },
+  {
+   "id": 30,
+   "emotion": "Zuneigung",
+   "familie": "Zärtlichkeit",
+   "weiblich": "f14",
+   "maennlich": "m10",
+   "speed": 0.93
+  },
+  {
+   "id": 31,
+   "emotion": "Sanftmut",
+   "familie": "Zärtlichkeit",
+   "weiblich": "s21",
+   "maennlich": "m16",
+   "speed": 0.9
+  },
+  {
+   "id": 32,
+   "emotion": "Wärme",
+   "familie": "Zärtlichkeit",
+   "weiblich": "f21",
+   "maennlich": "s07",
+   "speed": 0.92
+  },
+  {
+   "id": 33,
+   "emotion": "Fürsorge",
+   "familie": "Zärtlichkeit",
+   "weiblich": "s15",
+   "maennlich": "m06",
+   "speed": 0.93
+  },
+  {
+   "id": 34,
+   "emotion": "Trauer",
+   "familie": "Trauer",
+   "weiblich": "f31",
+   "maennlich": "m21",
+   "speed": 0.85
+  },
+  {
+   "id": 35,
+   "emotion": "Kummer",
+   "familie": "Trauer",
+   "weiblich": "f20",
+   "maennlich": "s19",
+   "speed": 0.84
+  },
+  {
+   "id": 36,
+   "emotion": "Schwermut",
+   "familie": "Trauer",
+   "weiblich": "f06",
+   "maennlich": "m12",
+   "speed": 0.82
+  },
+  {
+   "id": 37,
+   "emotion": "Gram",
+   "familie": "Trauer",
+   "weiblich": "f25",
+   "maennlich": "s11",
+   "speed": 0.83
+  },
+  {
+   "id": 38,
+   "emotion": "Verlustschmerz",
+   "familie": "Trauer",
+   "weiblich": "s13",
+   "maennlich": "m14",
+   "speed": 0.82
+  },
+  {
+   "id": 39,
+   "emotion": "Betrübnis",
+   "familie": "Trauer",
+   "weiblich": "f07",
+   "maennlich": "m09",
+   "speed": 0.85
+  },
+  {
+   "id": 40,
+   "emotion": "Niedergeschlagenheit",
+   "familie": "Trauer",
+   "weiblich": "s05",
+   "maennlich": "m13",
+   "speed": 0.83
+  },
+  {
+   "id": 41,
+   "emotion": "Sehnsucht",
+   "familie": "Sehnsucht",
+   "weiblich": "f24",
+   "maennlich": "s08",
+   "speed": 0.9
+  },
+  {
+   "id": 42,
+   "emotion": "Heimweh",
+   "familie": "Sehnsucht",
+   "weiblich": "f26",
+   "maennlich": "m26",
+   "speed": 0.88
+  },
+  {
+   "id": 43,
+   "emotion": "Fernweh",
+   "familie": "Sehnsucht",
+   "weiblich": "f15",
+   "maennlich": "s10",
+   "speed": 0.91
+  },
+  {
+   "id": 44,
+   "emotion": "Nostalgie",
+   "familie": "Sehnsucht",
+   "weiblich": "f18",
+   "maennlich": "m27",
+   "speed": 0.89
+  },
+  {
+   "id": 45,
+   "emotion": "Wehmut",
+   "familie": "Sehnsucht",
+   "weiblich": "f01",
+   "maennlich": "m22",
+   "speed": 0.88
+  },
+  {
+   "id": 46,
+   "emotion": "Verlangen",
+   "familie": "Sehnsucht",
+   "weiblich": "f13",
+   "maennlich": "m04",
+   "speed": 0.92
+  },
+  {
+   "id": 47,
+   "emotion": "Träumerei",
+   "familie": "Sehnsucht",
+   "weiblich": "f29",
+   "maennlich": "s08",
+   "speed": 0.87
+  },
+  {
+   "id": 48,
+   "emotion": "Staunen",
+   "familie": "Staunen",
+   "weiblich": "s23",
+   "maennlich": "m17",
+   "speed": 0.95
+  },
+  {
+   "id": 49,
+   "emotion": "Verwunderung",
+   "familie": "Staunen",
+   "weiblich": "f19",
+   "maennlich": "m07",
+   "speed": 0.96
+  },
+  {
+   "id": 50,
+   "emotion": "Faszination",
+   "familie": "Staunen",
+   "weiblich": "s18",
+   "maennlich": "m24",
+   "speed": 0.97
+  },
+  {
+   "id": 51,
+   "emotion": "Überraschung",
+   "familie": "Staunen",
+   "weiblich": "s03",
+   "maennlich": "s17",
+   "speed": 1
+  },
+  {
+   "id": 52,
+   "emotion": "Erstaunen",
+   "familie": "Staunen",
+   "weiblich": "f30",
+   "maennlich": "m02",
+   "speed": 0.97
+  },
+  {
+   "id": 53,
+   "emotion": "Bewunderung",
+   "familie": "Staunen",
+   "weiblich": "f16",
+   "maennlich": "s04",
+   "speed": 0.94
+  },
+  {
+   "id": 54,
+   "emotion": "Neugier",
+   "familie": "Neugier",
+   "weiblich": "f02",
+   "maennlich": "m21",
+   "speed": 1.05
+  },
+  {
+   "id": 55,
+   "emotion": "Wissensdurst",
+   "familie": "Neugier",
+   "weiblich": "f27",
+   "maennlich": "m30",
+   "speed": 1.06
+  },
+  {
+   "id": 56,
+   "emotion": "Interesse",
+   "familie": "Neugier",
+   "weiblich": "f12",
+   "maennlich": "m04",
+   "speed": 1.04
+  },
+  {
+   "id": 57,
+   "emotion": "Entdeckerlust",
+   "familie": "Neugier",
+   "weiblich": "f31",
+   "maennlich": "m20",
+   "speed": 1.08
+  },
+  {
+   "id": 58,
+   "emotion": "Gespanntheit",
+   "familie": "Neugier",
+   "weiblich": "f06",
+   "maennlich": "m25",
+   "speed": 1.07
+  },
+  {
+   "id": 59,
+   "emotion": "Aufmerksamkeit",
+   "familie": "Neugier",
+   "weiblich": "f24",
+   "maennlich": "m29",
+   "speed": 1.05
+  },
+  {
+   "id": 60,
+   "emotion": "Humor",
+   "familie": "Humor/Schalk",
+   "weiblich": "s14",
+   "maennlich": "m17",
+   "speed": 1.08
+  },
+  {
+   "id": 61,
+   "emotion": "Schalk",
+   "familie": "Humor/Schalk",
+   "weiblich": "s06",
+   "maennlich": "s10",
+   "speed": 1.1
+  },
+  {
+   "id": 62,
+   "emotion": "Spottlust",
+   "familie": "Humor/Schalk",
+   "weiblich": "s13",
+   "maennlich": "m26",
+   "speed": 1.11
+  },
+  {
+   "id": 63,
+   "emotion": "Schelmerei",
+   "familie": "Humor/Schalk",
+   "weiblich": "f21",
+   "maennlich": "s20",
+   "speed": 1.1
+  },
+  {
+   "id": 64,
+   "emotion": "Amüsement",
+   "familie": "Humor/Schalk",
+   "weiblich": "s22",
+   "maennlich": "s09",
+   "speed": 1.08
+  },
+  {
+   "id": 65,
+   "emotion": "Ironie",
+   "familie": "Humor/Schalk",
+   "weiblich": "f02",
+   "maennlich": "m10",
+   "speed": 1.05
+  },
+  {
+   "id": 66,
+   "emotion": "Schadenfreude",
+   "familie": "Humor/Schalk",
+   "weiblich": "f27",
+   "maennlich": "m22",
+   "speed": 1.09
+  },
+  {
+   "id": 67,
+   "emotion": "Mut",
+   "familie": "Mut/Triumph",
+   "weiblich": "f05",
+   "maennlich": "s12",
+   "speed": 1
+  },
+  {
+   "id": 68,
+   "emotion": "Tapferkeit",
+   "familie": "Mut/Triumph",
+   "weiblich": "f03",
+   "maennlich": "m24",
+   "speed": 1
+  },
+  {
+   "id": 69,
+   "emotion": "Entschlossenheit",
+   "familie": "Mut/Triumph",
+   "weiblich": "f32",
+   "maennlich": "m03",
+   "speed": 1.02
+  },
+  {
+   "id": 70,
+   "emotion": "Zuversicht",
+   "familie": "Mut/Triumph",
+   "weiblich": "f11",
+   "maennlich": "m06",
+   "speed": 1.01
+  },
+  {
+   "id": 71,
+   "emotion": "Stolz",
+   "familie": "Mut/Triumph",
+   "weiblich": "f29",
+   "maennlich": "s04",
+   "speed": 0.98
+  },
+  {
+   "id": 72,
+   "emotion": "Siegesgewissheit",
+   "familie": "Mut/Triumph",
+   "weiblich": "f15",
+   "maennlich": "m27",
+   "speed": 1.02
+  },
+  {
+   "id": 73,
+   "emotion": "Tatendrang",
+   "familie": "Mut/Triumph",
+   "weiblich": "f01",
+   "maennlich": "s09",
+   "speed": 1.04
+  },
+  {
+   "id": 74,
+   "emotion": "Ernst",
+   "familie": "Ernst",
+   "weiblich": "s05",
+   "maennlich": "m08",
+   "speed": 0.95
+  },
+  {
+   "id": 75,
+   "emotion": "Strenge",
+   "familie": "Ernst",
+   "weiblich": "s06",
+   "maennlich": "s07",
+   "speed": 0.96
+  },
+  {
+   "id": 76,
+   "emotion": "Nachdruck",
+   "familie": "Ernst",
+   "weiblich": "s21",
+   "maennlich": "s11",
+   "speed": 0.95
+  },
+  {
+   "id": 77,
+   "emotion": "Entschiedenheit",
+   "familie": "Ernst",
+   "weiblich": "s02",
+   "maennlich": "m32",
+   "speed": 0.97
+  },
+  {
+   "id": 78,
+   "emotion": "Verantwortung",
+   "familie": "Ernst",
+   "weiblich": "f12",
+   "maennlich": "m11",
+   "speed": 0.94
+  },
+  {
+   "id": 79,
+   "emotion": "Gewissenhaftigkeit",
+   "familie": "Ernst",
+   "weiblich": "f28",
+   "maennlich": "m12",
+   "speed": 0.94
+  },
+  {
+   "id": 80,
+   "emotion": "Angst",
+   "familie": "Angst/Spannung",
+   "weiblich": "f07",
+   "maennlich": "m30",
+   "speed": 1.1
+  },
+  {
+   "id": 81,
+   "emotion": "Furcht",
+   "familie": "Angst/Spannung",
+   "weiblich": "s23",
+   "maennlich": "s01",
+   "speed": 1.08
+  },
+  {
+   "id": 82,
+   "emotion": "Panik",
+   "familie": "Angst/Spannung",
+   "weiblich": "f30",
+   "maennlich": "m21",
+   "speed": 1.18
+  },
+  {
+   "id": 83,
+   "emotion": "Nervosität",
+   "familie": "Angst/Spannung",
+   "weiblich": "f31",
+   "maennlich": "m11",
+   "speed": 1.14
+  },
+  {
+   "id": 84,
+   "emotion": "Unruhe",
+   "familie": "Angst/Spannung",
+   "weiblich": "s14",
+   "maennlich": "m04",
+   "speed": 1.12
+  },
+  {
+   "id": 85,
+   "emotion": "Beklemmung",
+   "familie": "Angst/Spannung",
+   "weiblich": "f06",
+   "maennlich": "m16",
+   "speed": 1.06
+  },
+  {
+   "id": 86,
+   "emotion": "Schrecken",
+   "familie": "Angst/Spannung",
+   "weiblich": "f07",
+   "maennlich": "s19",
+   "speed": 1.16
+  },
+  {
+   "id": 87,
+   "emotion": "Zorn",
+   "familie": "Zorn",
+   "weiblich": "s13",
+   "maennlich": "m20",
+   "speed": 1.05
+  },
+  {
+   "id": 88,
+   "emotion": "Wut",
+   "familie": "Zorn",
+   "weiblich": "f19",
+   "maennlich": "m25",
+   "speed": 1.09
+  },
+  {
+   "id": 89,
+   "emotion": "Ärger",
+   "familie": "Zorn",
+   "weiblich": "f16",
+   "maennlich": "m22",
+   "speed": 1.06
+  },
+  {
+   "id": 90,
+   "emotion": "Empörung",
+   "familie": "Zorn",
+   "weiblich": "f13",
+   "maennlich": "m07",
+   "speed": 1.08
+  },
+  {
+   "id": 91,
+   "emotion": "Groll",
+   "familie": "Zorn",
+   "weiblich": "f18",
+   "maennlich": "m24",
+   "speed": 1
+  },
+  {
+   "id": 92,
+   "emotion": "Ungeduld",
+   "familie": "Zorn",
+   "weiblich": "f03",
+   "maennlich": "m20",
+   "speed": 1.1
+  },
+  {
+   "id": 93,
+   "emotion": "Trotz",
+   "familie": "Zorn",
+   "weiblich": "s22",
+   "maennlich": "m13",
+   "speed": 1.07
+  },
+  {
+   "id": 94,
+   "emotion": "Trost",
+   "familie": "Trost",
+   "weiblich": "f26",
+   "maennlich": "s12",
+   "speed": 0.9
+  },
+  {
+   "id": 95,
+   "emotion": "Mitgefühl",
+   "familie": "Trost",
+   "weiblich": "f20",
+   "maennlich": "m14",
+   "speed": 0.89
+  },
+  {
+   "id": 96,
+   "emotion": "Ermutigung",
+   "familie": "Trost",
+   "weiblich": "f05",
+   "maennlich": "m03",
+   "speed": 0.93
+  },
+  {
+   "id": 97,
+   "emotion": "Verständnis",
+   "familie": "Trost",
+   "weiblich": "f14",
+   "maennlich": "m06",
+   "speed": 0.9
+  },
+  {
+   "id": 98,
+   "emotion": "Hoffnung",
+   "familie": "Trost",
+   "weiblich": "f25",
+   "maennlich": "m32",
+   "speed": 0.92
+  },
+  {
+   "id": 99,
+   "emotion": "Güte",
+   "familie": "Trost",
+   "weiblich": "f32",
+   "maennlich": "m02",
+   "speed": 0.89
+  },
+  {
+   "id": 100,
+   "emotion": "Barmherzigkeit",
+   "familie": "Trost",
+   "weiblich": "s15",
+   "maennlich": "s09",
+   "speed": 0.88
+  },
+  {
+   "id": 101,
+   "emotion": "Würde",
+   "familie": "Würde",
+   "weiblich": "f11",
+   "maennlich": "m29",
+   "speed": 0.92
+  },
+  {
+   "id": 102,
+   "emotion": "Erhabenheit",
+   "familie": "Würde",
+   "weiblich": "s16",
+   "maennlich": "m08",
+   "speed": 0.9
+  },
+  {
+   "id": 103,
+   "emotion": "Feierlichkeit",
+   "familie": "Würde",
+   "weiblich": "s21",
+   "maennlich": "s20",
+   "speed": 0.89
+  },
+  {
+   "id": 104,
+   "emotion": "Hoheit",
+   "familie": "Würde",
+   "weiblich": "f29",
+   "maennlich": "m27",
+   "speed": 0.9
+  },
+  {
+   "id": 105,
+   "emotion": "Autorität",
+   "familie": "Würde",
+   "weiblich": "f05",
+   "maennlich": "s11",
+   "speed": 0.93
+  },
+  {
+   "id": 106,
+   "emotion": "Gravität",
+   "familie": "Würde",
+   "weiblich": "f21",
+   "maennlich": "m14",
+   "speed": 0.89
+  },
+  {
+   "id": 107,
+   "emotion": "Verspieltheit",
+   "familie": "Verspieltheit",
+   "weiblich": "s03",
+   "maennlich": "m15",
+   "speed": 1.1
+  },
+  {
+   "id": 108,
+   "emotion": "Übermut",
+   "familie": "Verspieltheit",
+   "weiblich": "s23",
+   "maennlich": "m15",
+   "speed": 1.14
+  },
+  {
+   "id": 109,
+   "emotion": "Albernheit",
+   "familie": "Verspieltheit",
+   "weiblich": "f27",
+   "maennlich": "m10",
+   "speed": 1.13
+  },
+  {
+   "id": 110,
+   "emotion": "Leichtigkeit",
+   "familie": "Verspieltheit",
+   "weiblich": "f28",
+   "maennlich": "m26",
+   "speed": 1.1
+  },
+  {
+   "id": 111,
+   "emotion": "Spritzigkeit",
+   "familie": "Verspieltheit",
+   "weiblich": "f01",
+   "maennlich": "s07",
+   "speed": 1.14
+  },
+  {
+   "id": 112,
+   "emotion": "Ausgelassenheit",
+   "familie": "Verspieltheit",
+   "weiblich": "s18",
+   "maennlich": "s01",
+   "speed": 1.13
+  },
+  {
+   "id": 113,
+   "emotion": "Müdigkeit",
+   "familie": "Müdigkeit",
+   "weiblich": "s02",
+   "maennlich": "m09",
+   "speed": 0.82
+  },
+  {
+   "id": 114,
+   "emotion": "Erschöpfung",
+   "familie": "Müdigkeit",
+   "weiblich": "s16",
+   "maennlich": "m16",
+   "speed": 0.8
+  },
+  {
+   "id": 115,
+   "emotion": "Schläfrigkeit",
+   "familie": "Müdigkeit",
+   "weiblich": "f20",
+   "maennlich": "s19",
+   "speed": 0.79
+  },
+  {
+   "id": 116,
+   "emotion": "Trägheit",
+   "familie": "Müdigkeit",
+   "weiblich": "f14",
+   "maennlich": "m13",
+   "speed": 0.81
+  },
+  {
+   "id": 117,
+   "emotion": "Mattigkeit",
+   "familie": "Müdigkeit",
+   "weiblich": "s15",
+   "maennlich": "m09",
+   "speed": 0.8
+  },
+  {
+   "id": 118,
+   "emotion": "Langeweile",
+   "familie": "Müdigkeit",
+   "weiblich": "f24",
+   "maennlich": "m16",
+   "speed": 0.84
+  },
+  {
+   "id": 119,
+   "emotion": "Erzählfreude",
+   "familie": "Erzählen",
+   "weiblich": "f02",
+   "maennlich": "m07",
+   "speed": 1
+  },
+  {
+   "id": 120,
+   "emotion": "Märchenstimmung",
+   "familie": "Erzählen",
+   "weiblich": "f15",
+   "maennlich": "s10",
+   "speed": 0.96
+  },
+  {
+   "id": 121,
+   "emotion": "Plauderton",
+   "familie": "Erzählen",
+   "weiblich": "f12",
+   "maennlich": "m17",
+   "speed": 1.03
+  },
+  {
+   "id": 122,
+   "emotion": "Rückblick",
+   "familie": "Erzählen",
+   "weiblich": "f18",
+   "maennlich": "m12",
+   "speed": 0.97
+  },
+  {
+   "id": 123,
+   "emotion": "Spannungsaufbau",
+   "familie": "Erzählen",
+   "weiblich": "f26",
+   "maennlich": "s08",
+   "speed": 1.02
+  },
+  {
+   "id": 124,
+   "emotion": "Chronikton",
+   "familie": "Erzählen",
+   "weiblich": "s06",
+   "maennlich": "s04",
+   "speed": 0.99
+  },
+  {
+   "id": 125,
+   "emotion": "Sachlichkeit",
+   "familie": "Nachricht/Sachlichkeit",
+   "weiblich": "s05",
+   "maennlich": "m25",
+   "speed": 1
+  },
+  {
+   "id": 126,
+   "emotion": "Nüchternheit",
+   "familie": "Nachricht/Sachlichkeit",
+   "weiblich": "f31",
+   "maennlich": "m21",
+   "speed": 1
+  },
+  {
+   "id": 127,
+   "emotion": "Klarheit",
+   "familie": "Nachricht/Sachlichkeit",
+   "weiblich": "f06",
+   "maennlich": "m27",
+   "speed": 1.01
+  },
+  {
+   "id": 128,
+   "emotion": "Objektivität",
+   "familie": "Nachricht/Sachlichkeit",
+   "weiblich": "s13",
+   "maennlich": "m11",
+   "speed": 1
+  },
+  {
+   "id": 129,
+   "emotion": "Präzision",
+   "familie": "Nachricht/Sachlichkeit",
+   "weiblich": "f30",
+   "maennlich": "s07",
+   "speed": 1.02
+  },
+  {
+   "id": 130,
+   "emotion": "Geheimnis",
+   "familie": "Geheimnis/Flüstern",
+   "weiblich": "f19",
+   "maennlich": "m30",
+   "speed": 0.9
+  },
+  {
+   "id": 131,
+   "emotion": "Verschwörung",
+   "familie": "Geheimnis/Flüstern",
+   "weiblich": "s16",
+   "maennlich": "m29",
+   "speed": 0.92
+  },
+  {
+   "id": 132,
+   "emotion": "Ahnung",
+   "familie": "Geheimnis/Flüstern",
+   "weiblich": "s18",
+   "maennlich": "s19",
+   "speed": 0.88
+  },
+  {
+   "id": 133,
+   "emotion": "Mystik",
+   "familie": "Geheimnis/Flüstern",
+   "weiblich": "f19",
+   "maennlich": "s20",
+   "speed": 0.87
+  },
+  {
+   "id": 134,
+   "emotion": "Raunen",
+   "familie": "Geheimnis/Flüstern",
+   "weiblich": "s03",
+   "maennlich": "m10",
+   "speed": 0.87
+  },
+  {
+   "id": 135,
+   "emotion": "Vertraulichkeit",
+   "familie": "Geheimnis/Flüstern",
+   "weiblich": "f24",
+   "maennlich": "m04",
+   "speed": 0.9
+  },
+  {
+   "id": 136,
+   "emotion": "Begeisterung",
+   "familie": "Begeisterung",
+   "weiblich": "f16",
+   "maennlich": "m07",
+   "speed": 1.1
+  },
+  {
+   "id": 137,
+   "emotion": "Leidenschaft",
+   "familie": "Begeisterung",
+   "weiblich": "s22",
+   "maennlich": "m17",
+   "speed": 1.12
+  },
+  {
+   "id": 138,
+   "emotion": "Feuereifer",
+   "familie": "Begeisterung",
+   "weiblich": "s14",
+   "maennlich": "s17",
+   "speed": 1.14
+  },
+  {
+   "id": 139,
+   "emotion": "Enthusiasmus",
+   "familie": "Begeisterung",
+   "weiblich": "f25",
+   "maennlich": "m20",
+   "speed": 1.13
+  },
+  {
+   "id": 140,
+   "emotion": "Schwung",
+   "familie": "Begeisterung",
+   "weiblich": "f13",
+   "maennlich": "m06",
+   "speed": 1.12
+  },
+  {
+   "id": 141,
+   "emotion": "Aufbruchsstimmung",
+   "familie": "Begeisterung",
+   "weiblich": "f27",
+   "maennlich": "m15",
+   "speed": 1.13
+  },
+  {
+   "id": 142,
+   "emotion": "Weisheit",
+   "familie": "Weisheit",
+   "weiblich": "f11",
+   "maennlich": "s12",
+   "speed": 0.9
+  },
+  {
+   "id": 143,
+   "emotion": "Besonnenheit",
+   "familie": "Weisheit",
+   "weiblich": "f32",
+   "maennlich": "m32",
+   "speed": 0.89
+  },
+  {
+   "id": 144,
+   "emotion": "Nachdenklichkeit",
+   "familie": "Weisheit",
+   "weiblich": "f03",
+   "maennlich": "m22",
+   "speed": 0.88
+  },
+  {
+   "id": 145,
+   "emotion": "Einsicht",
+   "familie": "Weisheit",
+   "weiblich": "f21",
+   "maennlich": "m13",
+   "speed": 0.9
+  },
+  {
+   "id": 146,
+   "emotion": "Reife",
+   "familie": "Weisheit",
+   "weiblich": "s21",
+   "maennlich": "m03",
+   "speed": 0.89
+  },
+  {
+   "id": 147,
+   "emotion": "Gelassener Rat",
+   "familie": "Weisheit",
+   "weiblich": "s02",
+   "maennlich": "m08",
+   "speed": 0.9
+  },
+  {
+   "id": 148,
+   "emotion": "Unschuld",
+   "familie": "Kinderlachen/Unschuld",
+   "weiblich": "s23",
+   "maennlich": "m02",
+   "speed": 1.05
+  },
+  {
+   "id": 149,
+   "emotion": "Kinderlachen",
+   "familie": "Kinderlachen/Unschuld",
+   "weiblich": "f28",
+   "maennlich": "s01",
+   "speed": 1.1
+  },
+  {
+   "id": 150,
+   "emotion": "Staunende Kindheit",
+   "familie": "Kinderlachen/Unschuld",
+   "weiblich": "f01",
+   "maennlich": "m26",
+   "speed": 1.03
+  },
+  {
+   "id": 151,
+   "emotion": "Unbefangenheit",
+   "familie": "Kinderlachen/Unschuld",
+   "weiblich": "s03",
+   "maennlich": "s08",
+   "speed": 1.07
+  },
+  {
+   "id": 152,
+   "emotion": "Arglosigkeit",
+   "familie": "Kinderlachen/Unschuld",
+   "weiblich": "s22",
+   "maennlich": "m11",
+   "speed": 1.05
+  },
+  {
+   "id": 153,
+   "emotion": "Helles Kichern",
+   "familie": "Kinderlachen/Unschuld",
+   "weiblich": "f30",
+   "maennlich": "s09",
+   "speed": 1.11
+  }
+ ],
+ "nutzung_je_stimme": {
+  "f01": 5,
+  "f02": 4,
+  "f03": 4,
+  "f05": 4,
+  "f06": 4,
+  "f07": 3,
+  "f11": 4,
+  "f12": 4,
+  "f13": 3,
+  "f14": 4,
+  "f15": 4,
+  "f16": 4,
+  "f18": 4,
+  "f19": 4,
+  "f20": 4,
+  "f21": 5,
+  "f24": 5,
+  "f25": 3,
+  "f26": 4,
+  "f27": 4,
+  "f28": 4,
+  "f29": 4,
+  "f30": 5,
+  "f31": 4,
+  "f32": 4,
+  "s02": 5,
+  "s03": 5,
+  "s05": 4,
+  "s06": 4,
+  "s13": 4,
+  "s14": 3,
+  "s15": 4,
+  "s16": 5,
+  "s18": 4,
+  "s21": 5,
+  "s22": 5,
+  "s23": 4,
+  "m02": 5,
+  "m03": 4,
+  "m04": 5,
+  "m06": 4,
+  "m07": 4,
+  "m08": 5,
+  "m09": 4,
+  "m10": 4,
+  "m11": 5,
+  "m12": 4,
+  "m13": 5,
+  "m14": 4,
+  "m15": 4,
+  "m16": 4,
+  "m17": 4,
+  "m20": 5,
+  "m21": 4,
+  "m22": 4,
+  "m24": 4,
+  "m25": 4,
+  "m26": 5,
+  "m27": 5,
+  "m29": 4,
+  "m30": 3,
+  "m32": 5,
+  "s01": 5,
+  "s04": 4,
+  "s07": 5,
+  "s08": 4,
+  "s09": 5,
+  "s10": 3,
+  "s11": 4,
+  "s12": 4,
+  "s17": 2,
+  "s19": 5,
+  "s20": 4
+ }
+}

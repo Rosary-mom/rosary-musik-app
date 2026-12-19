@@ -11,6 +11,7 @@ Statische, offline-fähige Web-App (PWA) optimiert mit dem **Sound of Unison**:
 - **Noten schreiben** (`noten/`): einfacher Noteneditor im D-Dur-Raster mit Unison Sound, D-Dur Kadenz, 434 Hz Naturton, Leitmotiv laden, abspielen, als MIDI speichern.
 - **Missa Baumeister** (`messe/`): Taizé-Abend in 14 Teilen mit synchronem Karaoke und Notenblatt.
 - **Eigene Kompositionen** (`kompositionen/`): Liste aus `kompositionen.json` (Titel, Fassung, Dauer, Datum, Notiz, Lizenz). Aktuell der SATB-Choral „Im Hain der Weisen“ in drei Fassungen; die Sphärenharfe-Fassung auf a¹ = 434 Hz ist als Favorit markiert. Player und Download streamen die MP3s, sie werden nicht vom Service Worker vorgeladen. „Als Begleitspur verwenden“ legt die Datei in denselben IndexedDB-Speicher wie der Quintenzirkel und öffnet `stimme/?spur=…`.
+- **Der Kartoffel-Chor** (`kartoffel-chor/`): wiederverwendbare Stimmen- und Klangbibliothek für Clips und Filme. Label, Hörreise (etwa 4:12), Demo-Fabel „Knolla, die singende Kartoffel“, 24 Emotionsfamilien mit je einer ♀- und ♂-Hörprobe (Satz, Stimm-Kennung, Tempo), neun animierte GIFs und eine durchsuchbare Liste von 153 Emotionen. MP3s, GIFs und JSON liegen unter `kartoffel-chor/audio`, `kartoffel-chor/gifs` und im Seitenordner; die Audiodateien werden nicht vorgeladen. Pflicht-Namensnennung: [*Kartoffel-TinyVoca von SebastianBodza (CC-BY-4.0)](https://huggingface.co/SebastianBodza/Kartoffel-TinyVoca-v0.4).
 
 Keine externen Quellen, kein Build-Schritt. Alle Klänge werden im Browser erzeugt.
 
@@ -22,4 +23,4 @@ Dann http://localhost:8000 öffnen.
 
 ## Veröffentlichen
 Installierbar wird die App nur über HTTPS, z. B. mit Vercel (Projektordner direkt als statische Seite) oder GitHub Pages.
-Nach jeder Änderung in `service-worker.js` die Cache-Version hochzählen (aktuell `rosary-musik-v20`).
+Nach jeder Änderung in `service-worker.js` die Cache-Version hochzählen (aktuell `rosary-musik-v21`).
